@@ -172,20 +172,20 @@
 #define METATILE_Facility_NewMauvilleDoor_Open_Tile5    0x2CD
 
 // gTileset_Fallarbor
-#define METATILE_Fallarbor_AshField                  0x302
-#define METATILE_Fallarbor_AshGrass                  0x301
-#define METATILE_Fallarbor_BrownCaveEntrance_Bottom  0x310
+#define METATILE_Fallarbor_AshField                  0x218
+#define METATILE_Fallarbor_AshGrass                  0x20A
+#define METATILE_Fallarbor_BrownCaveEntrance_Bottom  0x261
 #define METATILE_Fallarbor_BrownCaveEntrance_Top     0x259
-#define METATILE_Fallarbor_BrownCaveIndent           0x308
-#define METATILE_Fallarbor_BrownCaveOpen             0x309
-#define METATILE_Fallarbor_BrownRockWall             0x30A
+#define METATILE_Fallarbor_BrownCaveIndent           0x208
+#define METATILE_Fallarbor_BrownCaveOpen             0x210
+#define METATILE_Fallarbor_BrownRockWall             0x265
 #define METATILE_Fallarbor_Door_BattleTent           0x36C
 #define METATILE_Fallarbor_Door_DarkRoof             0x2F7
 #define METATILE_Fallarbor_Door_LightRoof            0x2A5
-#define METATILE_Fallarbor_NormalGrass               0x300
+#define METATILE_Fallarbor_NormalGrass               0x212
 #define METATILE_Fallarbor_RedCaveEntrance_Bottom    0x34F
 #define METATILE_Fallarbor_RedCaveEntrance_Top       0x347
-#define METATILE_Fallarbor_RedRockWall               0x311
+#define METATILE_Fallarbor_RedRockWall               0x269
 
 // gTileset_Fortree
 #define METATILE_Fortree_BridgeOverGrass_Lowered           0x24F
@@ -285,26 +285,16 @@
 #define METATILE_LilycoveMuseum_Painting4_Right  0x263
 
 // gTileset_Lilycove
-#define METATILE_Lilycove_Door                                     0x246
-#define METATILE_Lilycove_Door_DeptStore                           0x30C
-#define METATILE_Lilycove_Door_SafariZone                          0x32D
-#define METATILE_Lilycove_Door_Wooden                              0x28E
-#define METATILE_Lilycove_METATILE_LilycoveMuseum_Painting0_Left   0x25A
-#define METATILE_Lilycove_METATILE_LilycoveMuseum_Painting0_Right  0x25B
-#define METATILE_Lilycove_METATILE_LilycoveMuseum_Painting1_Left   0x25C
-#define METATILE_Lilycove_METATILE_LilycoveMuseum_Painting1_Right  0x25D
-#define METATILE_Lilycove_METATILE_LilycoveMuseum_Painting2_Left   0x25E
-#define METATILE_Lilycove_METATILE_LilycoveMuseum_Painting2_Right  0x25F
-#define METATILE_Lilycove_METATILE_LilycoveMuseum_Painting3_Left   0x260
-#define METATILE_Lilycove_METATILE_LilycoveMuseum_Painting3_Right  0x261
-#define METATILE_Lilycove_METATILE_LilycoveMuseum_Painting4_Left   0x262
-#define METATILE_Lilycove_METATILE_LilycoveMuseum_Painting4_Right  0x263
-#define METATILE_Lilycove_Wailmer0                                 0x290
-#define METATILE_Lilycove_Wailmer0_Alt                             0x298
-#define METATILE_Lilycove_Wailmer1                                 0x291
-#define METATILE_Lilycove_Wailmer1_Alt                             0x299
-#define METATILE_Lilycove_Wailmer2                                 0x2A0
-#define METATILE_Lilycove_Wailmer3                                 0x2A1
+#define METATILE_Lilycove_Door             0x246
+#define METATILE_Lilycove_Door_DeptStore   0x30C
+#define METATILE_Lilycove_Door_SafariZone  0x32D
+#define METATILE_Lilycove_Door_Wooden      0x28E
+#define METATILE_Lilycove_Wailmer0         0x290
+#define METATILE_Lilycove_Wailmer0_Alt     0x298
+#define METATILE_Lilycove_Wailmer1         0x291
+#define METATILE_Lilycove_Wailmer1_Alt     0x299
+#define METATILE_Lilycove_Wailmer2         0x2A0
+#define METATILE_Lilycove_Wailmer3         0x2A1
 
 // gTileset_MauvilleGym
 #define METATILE_MauvilleGym_FloorTile        0x21A
@@ -377,13 +367,8 @@
 #define METATILE_MossdeepGym_YellowArrow_Right  0x250
 
 // gTileset_Mossdeep
-#define METATILE_Mossdeep_Door                                              0x2A1
-#define METATILE_Mossdeep_Door_SpaceCenter                                  0x2ED
-#define METATILE_Mossdeep_METATILE_MossdeepGameCorner_CounterClosed_Bottom  0x232
-#define METATILE_Mossdeep_METATILE_MossdeepGameCorner_CounterClosed_Top     0x22A
-#define METATILE_Mossdeep_METATILE_MossdeepGameCorner_CounterOpen_Bottom    0x234
-#define METATILE_Mossdeep_METATILE_MossdeepGameCorner_CounterOpen_Top       0x22C
-#define METATILE_Mossdeep_METATILE_MossdeepGym_YellowArrow_Right            0x250
+#define METATILE_Mossdeep_Door              0x2A1
+#define METATILE_Mossdeep_Door_SpaceCenter  0x2ED
 
 // gTileset_Pacifidlog
 #define METATILE_Pacifidlog_Door                               0x21A
@@ -414,17 +399,9 @@
 #define METATILE_PetalburgGym_SlidingDoor_Frame4  0x21C
 
 // gTileset_Petalburg
-#define METATILE_Petalburg_Door_BirchsLab                            0x249
-#define METATILE_Petalburg_Door_Littleroot                           0x248
-#define METATILE_Petalburg_Door_Oldale                               0x287
-#define METATILE_Petalburg_METATILE_PetalburgGym_Door                0x224
-#define METATILE_Petalburg_METATILE_PetalburgGym_RoomEntrance_Left   0x210
-#define METATILE_Petalburg_METATILE_PetalburgGym_RoomEntrance_Right  0x211
-#define METATILE_Petalburg_METATILE_PetalburgGym_SlidingDoor_Frame0  0x218
-#define METATILE_Petalburg_METATILE_PetalburgGym_SlidingDoor_Frame1  0x219
-#define METATILE_Petalburg_METATILE_PetalburgGym_SlidingDoor_Frame2  0x21A
-#define METATILE_Petalburg_METATILE_PetalburgGym_SlidingDoor_Frame3  0x21B
-#define METATILE_Petalburg_METATILE_PetalburgGym_SlidingDoor_Frame4  0x21C
+#define METATILE_Petalburg_Door_BirchsLab   0x249
+#define METATILE_Petalburg_Door_Littleroot  0x248
+#define METATILE_Petalburg_Door_Oldale      0x287
 
 // gTileset_PokemonCenter
 #define METATILE_PokemonCenter_CounterBarrier            0x25D
@@ -454,13 +431,13 @@
 #define METATILE_PokemonCenter_Floor_ShadowTop           0x21E
 #define METATILE_PokemonCenter_Floor_ShadowTop_Alt       0x2DC
 
-// gTileset_RS
-#define METATILE_RS_MossdeepGym_RedArrow_Down   0x205
-#define METATILE_RS_MossdeepGym_RedArrow_Left   0x20C
-#define METATILE_RS_MossdeepGym_RedArrow_Right  0x204
-#define METATILE_RS_MossdeepGym_RedArrow_Up     0x20D
-#define METATILE_RS_MossdeepGym_Switch_Down     0x239
-#define METATILE_RS_MossdeepGym_Switch_Up       0x238
+// gTileset_RSMossdeepGym
+#define METATILE_RSMossdeepGym_RedArrow_Down   0x205
+#define METATILE_RSMossdeepGym_RedArrow_Left   0x20C
+#define METATILE_RSMossdeepGym_RedArrow_Right  0x204
+#define METATILE_RSMossdeepGym_RedArrow_Up     0x20D
+#define METATILE_RSMossdeepGym_Switch_Down     0x239
+#define METATILE_RSMossdeepGym_Switch_Up       0x238
 
 // gTileset_Rustboro
 #define METATILE_Rustboro_Door_Gray  0x21F
