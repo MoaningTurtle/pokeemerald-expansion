@@ -1,13 +1,3 @@
-.set LOCALID_MOM, 1
-.set LOCALID_RIVAL_MOM, 4
-.set LOCALID_RIVAL, 7
-
-LittlerootTown_BrendansHouse_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_LOAD, LittlerootTown_BrendansHouse_1F_OnLoad
-	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_BrendansHouse_1F_OnTransition
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, LittlerootTown_BrendansHouse_1F_OnFrame
-	.byte 0
-
 LittlerootTown_BrendansHouse_1F_OnLoad:
 	call_if_lt VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_BrendansHouse_1F_EventScript_SetMovingBoxes
 	call_if_set FLAG_RECEIVED_RUNNING_SHOES, LittlerootTown_BrendansHouse_1F_EventScript_CheckShowShoesManual
@@ -55,7 +45,6 @@ LittlerootTown_BrendansHouse_1F_OnFrame:
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 5, LittlerootTown_BrendansHouse_1F_EventScript_GoUpstairsToSetClock
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_BrendansHouse_1F_EventScript_PetalburgGymReport
 	map_script_2 VAR_LITTLEROOT_HOUSES_STATE_MAY, 1, LittlerootTown_BrendansHouse_1F_EventScript_YoureNewNeighbor
-	map_script_2 VAR_LITTLEROOT_HOUSES_STATE_MAY, 3, PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV
 	.2byte 0
 
 LittlerootTown_BrendansHouse_1F_EventScript_GoUpstairsToSetClock::
@@ -438,3 +427,161 @@ PlayersHouse_1F_Text_WhatColorDidTheySay:
 PlayersHouse_1F_Text_StillUnknownPokemon:
 	.string "MOM: Well, isn't that something!\n"
 	.string "There are still unknown POKéMON.$"
+
+LittlerootTown_BrendansHouse_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, ontransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, LittlerootTown_BrendansHouse_1F_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
+	.byte 0
+
+LittlerootTown_BrendansHouse_1F_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
+	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 3, birchintroductionspeech
+	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 5, birchgotolab
+	.2byte 0
+
+
+ontransition::
+	compare VAR_LITTLEROOT_INTRO_STATE, 3
+	goto_if_eq ontransition_2
+ontransition_1:
+	compare VAR_LITTLEROOT_INTRO_STATE, 4
+	goto_if_eq ontransition_5
+ontransition_4:
+	compare VAR_LITTLEROOT_INTRO_STATE, 5
+	goto_if_eq ontransition_7
+	return
+
+ontransition_2:
+	setobjectxyperm 1, 9, 8
+	goto ontransition_1
+
+ontransition_5:
+	setobjectxyperm 1, 9, 8
+	goto ontransition_4
+
+ontransition_7:
+	setobjectxyperm 1, 8, 4
+	return
+
+
+birchintroductionspeech::
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CHIKORITA
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CYNDAQUIL
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_TOTODILE
+	turnobject 1, 3
+	msgbox birchintroductionspeech_Text_0
+	applymovement OBJ_EVENT_ID_PLAYER, turntoprof
+	waitmovement 0
+	msgbox birchintroductionspeech_Text_1
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, playerforward
+	waitmovement 0
+	setvar VAR_LITTLEROOT_INTRO_STATE, 4
+	setvar VAR_BIRCH_STATE, 1
+	setvar VAR_BIRCH_LAB_STATE, 1
+	release
+	end
+
+
+talktobirch::
+	lock
+	faceplayer
+	msgbox talktobirch_Text_0
+	release
+	end
+
+
+birchgotolab::
+	msgbox birchgotolab_Text_0
+	closemessage
+	applymovement 1, birchshock
+	waitmovement 0
+	msgbox birchgotolab_Text_1
+	closemessage
+	applymovement 1, birchleave
+	waitmovement 0
+	removeobject 1
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM
+	playse 9
+	setvar VAR_LITTLEROOT_INTRO_STATE, 6
+	release
+	end
+
+
+dontleavewithoutgettingstuff::
+	lock
+	turnobject 1, 3
+	msgbox dontleavewithoutgettingstuff_Text_0
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, trytoleave
+	waitmovement 0
+	turnobject 1, 2
+	release
+	end
+
+
+turntoprof:
+	face_right
+	step_end
+
+playerforward:
+	walk_up
+	step_end
+
+trytoleave:
+	walk_up
+	step_end
+
+birchshock:
+	face_down
+	delay_16
+	emote_exclamation_mark
+	delay_16
+	face_up
+	step_end
+
+birchleave:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+birchintroductionspeech_Text_0:
+	.string "Buckeye: Here it is, {PLAYER}. This is\n"
+	.string "where you'll be staying during you're\l"
+	.string "time in the Trawno region!$"
+
+birchintroductionspeech_Text_1:
+	.string "I know, you wont be here much since\n"
+	.string "you'll be out on your very first journey\l"
+	.string "as a trainer, but I wanted you to have\l"
+	.string "a place you could call home while you\l"
+	.string "were here. As a surprise, go ahead and\l"
+	.string "check out the things I left upstairs\l"
+	.string "for you!$"
+
+talktobirch_Text_0:
+	.string "Buckeye: The stuff should be right\n"
+	.string "beside the bed!$"
+
+birchgotolab_Text_0:
+	.string "Buckeye: Don't those shoes feel great?\n"
+	.string "The PokeNav will also be of great use\l"
+	.string "for keeping in touch! I will be heading\l"
+	.string "back to my lab now, so please visit when\l"
+	.string "you are ready to accept your first\l"
+	.string "Pokemon.$"
+
+birchgotolab_Text_1:
+	.string "Buckeye: Oh my! I almost forgot! My\n"
+	.string "niece will be choosing one of the three\l"
+	.string "Pokemon once she arrives on the island,\l"
+	.string "which should be anytime now. See you at\l"
+	.string "the lab!$"
+
+dontleavewithoutgettingstuff_Text_0:
+	.string "Buckeye: Where're ya going? There is\n"
+	.string "some great gear up there, trust me!$"

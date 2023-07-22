@@ -14,14 +14,19 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_ROUTE132",
+      "map": "MAP_ROUTE111",
       "offset": 0,
-      "direction": "left"
+      "direction": "up"
     },
     {
       "map": "MAP_ROUTE131",
-      "offset": 0,
-      "direction": "right"
+      "offset": 33,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE112",
+      "offset": 27,
+      "direction": "left"
     }
   ],
   "object_events": [
@@ -109,7 +114,9 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+
+  ],
   "bg_events": [
     {
       "type": "sign",

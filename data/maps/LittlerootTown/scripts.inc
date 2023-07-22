@@ -1,8 +1,3 @@
-.set LOCALID_TWIN, 1
-.set LOCALID_MOM, 4
-.set LOCALID_RIVAL, 7
-.set LOCALID_BIRCH, 8
-
 LittlerootTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, LittlerootTown_OnFrame
@@ -76,7 +71,7 @@ LittlerootTown_EventScript_SetExitedHouseAfterLatiSSTicketEvent::
 	return
 
 LittlerootTown_EventScript_MoveMomToMaysDoor::
-	setobjectxyperm LOCALID_MOM, 14, 8
+	setobjectxyperm LOCALID_MOM, 14, 21
 	return
 
 LittlerootTown_EventScript_SetTwinPos::
@@ -99,11 +94,11 @@ LittlerootTown_EventScript_SetMomStandingInFrontOfDoorPos::
 	return
 
 LittlerootTown_EventScript_SetMomInFrontOfDoorMale::
-	setobjectxyperm LOCALID_MOM, 5, 9
+	setobjectxyperm LOCALID_MOM, 14, 21
 	return
 
 LittlerootTown_EventScript_SetMomInFrontOfDoorFemale::
-	setobjectxyperm LOCALID_MOM, 14, 9
+	setobjectxyperm LOCALID_MOM, 14, 21
 	return
 
 LittlerootTown_OnFrame:
@@ -114,8 +109,8 @@ LittlerootTown_OnFrame:
 
 LittlerootTown_EventScript_StepOffTruckMale::
 	lockall
-	setvar VAR_0x8004, 5
-	setvar VAR_0x8005, 8
+	setvar VAR_0x8004, 14
+	setvar VAR_0x8005, 21
 	call LittlerootTown_EventScript_GoInsideWithMom
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK
 	warpsilent MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, 8, 8
@@ -141,22 +136,22 @@ LittlerootTown_EventScript_GoInsideWithMom::
 	waitmovement 0
 	opendoor VAR_0x8004, VAR_0x8005
 	waitdooranim
-	addobject LOCALID_MOM
-	applymovement LOCALID_MOM, LittlerootTown_Movement_MomExitHouse
+	addobject 9
+	applymovement 9, LittlerootTown_Movement_MomExitHouse
 	waitmovement 0
 	closedoor VAR_0x8004, VAR_0x8005
 	waitdooranim
 	delay 10
-	applymovement LOCALID_MOM, LittlerootTown_Movement_MomApproachPlayerAtTruck
+	applymovement 9, LittlerootTown_Movement_MomApproachPlayerAtTruck
 	waitmovement 0
 	msgbox LittlerootTown_Text_OurNewHomeLetsGoInside, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_MOM, LittlerootTown_Movement_MomApproachDoor
+	applymovement 9, LittlerootTown_Movement_MomApproachDoor
 	applymovement OBJ_EVENT_ID_PLAYER, LittlerootTown_Movement_PlayerApproachDoor
 	waitmovement 0
 	opendoor VAR_0x8004, VAR_0x8005
 	waitdooranim
-	applymovement LOCALID_MOM, LittlerootTown_Movement_MomEnterHouse
+	applymovement 9, LittlerootTown_Movement_MomEnterHouse
 	applymovement OBJ_EVENT_ID_PLAYER, LittlerootTown_Movement_PlayerEnterHouse
 	waitmovement 0
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MOM_OUTSIDE
@@ -910,16 +905,11 @@ LittlerootTown_EventScript_GiveRunningShoes::
 	return
 
 LittlerootTown_Text_OurNewHomeLetsGoInside:
-	.string "MOM: {PLAYER}, we're here, honey!\p"
-	.string "It must be tiring riding with our things\n"
-	.string "in the moving truck.\p"
-	.string "Well, this is LITTLEROOT TOWN.\p"
-	.string "How do you like it?\n"
-	.string "This is our new home!\p"
-	.string "It has a quaint feel, but it seems to be\n"
-	.string "an easy place to live, don't you think?\p"
-	.string "And, you get your own room, {PLAYER}!\n"
-	.string "Let's go inside.$"
+	.string "I believe that's all of it, {PLAYER}.\p"
+	.string "It was a good thing you didn't have a\n" 
+	.string "lot to unpack!\p"
+	.string "Let's head inside, I have something for\n" 
+	.string "you.$"
 
 LittlerootTown_Text_WaitPlayer:
 	.string "MOM: Wait, {PLAYER}!$"
@@ -1019,3 +1009,304 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "I have something to show you.\n"
 	.string "Let's go to my LAB.$"
 
+LittlerootTown_EventScript_RivalBattle1::
+	lock
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_0
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, playerfacewaitup
+	waitmovement 0
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_RIVAL
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	setvar VAR_LITTLEROOT_INTRO_STATE, 8
+	addobject 8
+	applymovement 8, rivalstopsplayer1
+	waitmovement 0
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_1, MSGBOX_YESNO
+	compare VAR_RESULT, YES
+	goto_if_eq LittlerootTown_EventScript_RivalBattle1_1
+	compare VAR_RESULT, NO
+	goto_if_eq LittlerootTown_EventScript_RivalBattle1_2
+	return
+
+LittlerootTown_EventScript_RivalBattle1_1:
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_2
+	call firstbattle
+	return
+
+LittlerootTown_EventScript_RivalBattle1_2:
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_3
+	release
+	end
+
+
+LittlerootTown_EventScript_RivalBattle2::
+	lock
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_0
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, playerfacewaitup
+	waitmovement 0
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_RIVAL
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	setvar VAR_LITTLEROOT_INTRO_STATE, 8
+	addobject 8
+	applymovement 8, rivalstopsplayer2
+	waitmovement 0
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_1, MSGBOX_YESNO
+	compare VAR_RESULT, YES
+	goto_if_eq LittlerootTown_EventScript_RivalBattle2_1
+	compare VAR_RESULT, NO
+	goto_if_eq LittlerootTown_EventScript_RivalBattle2_2
+	return
+
+LittlerootTown_EventScript_RivalBattle2_1:
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_2
+	call firstbattle
+	return
+
+LittlerootTown_EventScript_RivalBattle2_2:
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_3
+	release
+	end
+
+
+LittlerootTown_EventScript_RivalBattle3::
+	lock
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_0
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, playerfacewaitup
+	waitmovement 0
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_RIVAL
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	setvar VAR_LITTLEROOT_INTRO_STATE, 8
+	addobject 8
+	applymovement 8, rivalstopsplayer3
+	waitmovement 0
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_1, MSGBOX_YESNO
+	compare VAR_RESULT, YES
+	goto_if_eq LittlerootTown_EventScript_RivalBattle3_1
+	compare VAR_RESULT, NO
+	goto_if_eq LittlerootTown_EventScript_RivalBattle3_2
+	return
+
+LittlerootTown_EventScript_RivalBattle3_1:
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_2
+	call firstbattle
+	return
+
+LittlerootTown_EventScript_RivalBattle3_2:
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_3
+	release
+	end
+
+
+LittlerootTown_EventScript_RivalBattle4::
+	lock
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_0
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, playerfacewaitup
+	waitmovement 0
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_RIVAL
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	setvar VAR_LITTLEROOT_INTRO_STATE, 8
+	addobject 8
+	applymovement 8, rivalstopsplayer4
+	waitmovement 0
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_1, MSGBOX_YESNO
+	compare VAR_RESULT, YES
+	goto_if_eq LittlerootTown_EventScript_RivalBattle4_1
+	compare VAR_RESULT, NO
+	goto_if_eq LittlerootTown_EventScript_RivalBattle4_2
+	return
+
+LittlerootTown_EventScript_RivalBattle4_1:
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_2
+	call firstbattle
+	return
+
+LittlerootTown_EventScript_RivalBattle4_2:
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_3
+	release
+	end
+
+
+firstbattle::
+	compare VAR_STARTER_MON, 0
+	goto_if_eq firstbattle_1
+	compare VAR_STARTER_MON, 1
+	goto_if_eq firstbattle_2
+	compare VAR_STARTER_MON, 2
+	goto_if_eq firstbattle_3
+	return
+
+firstbattle_1:
+	turnobject 8, 2
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, TRAINER_MAY_ROUTE_103_TREECKO, 8, May_Intro, May_Outro, seeyalater
+	return
+
+firstbattle_2:
+	turnobject 8, 2
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, TRAINER_MAY_ROUTE_103_MUDKIP, 8, May_Intro, May_Outro, seeyalater
+	return
+
+firstbattle_3:
+	turnobject 8, 2
+	trainerbattle TRAINER_BATTLE_CONTINUE_SCRIPT, TRAINER_MAY_ROUTE_103_TORCHIC, 8, May_Intro, May_Outro, seeyalater
+	return
+
+
+seeyalater::
+	lock
+	msgbox seeyalater_Text_0
+	waitmessage
+	setvar VAR_LITTLEROOT_INTRO_STATE, 9
+	release
+	end
+
+
+LittlerootTown_EventScript_Rival::
+	lock
+	faceplayer
+	compare VAR_LITTLEROOT_INTRO_STATE, 8
+	goto_if_eq LittlerootTown_EventScript_Rival_1
+	compare VAR_LITTLEROOT_INTRO_STATE, 9
+	goto_if_eq LittlerootTown_EventScript_Rival_2
+	return
+
+LittlerootTown_EventScript_Rival_1:
+	msgbox LittlerootTown_EventScript_Rival_Text_0, MSGBOX_YESNO
+	compare VAR_RESULT, YES
+	goto_if_eq LittlerootTown_EventScript_Rival_5
+	compare VAR_RESULT, NO
+	goto_if_eq LittlerootTown_EventScript_Rival_6
+	return
+
+LittlerootTown_EventScript_Rival_2:
+	msgbox LittlerootTown_EventScript_Rival_Text_1
+	release
+	end
+
+LittlerootTown_EventScript_Rival_5:
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_2
+	call firstbattle
+	return
+
+LittlerootTown_EventScript_Rival_6:
+	msgbox LittlerootTown_EventScript_RivalBattle1_Text_3
+	release
+	end
+
+
+LittlerootTown_EventScript_shadyguy::
+	lock
+	faceplayer
+	msgbox LittlerootTown_EventScript_shadyguy_Text_0
+	applymovement 7, shadyguy
+	waitmovement 0
+	release
+	end
+
+
+LittlerootTown_EventScript_Twin2::
+	lock
+	faceplayer
+	msgbox LittlerootTown_EventScript_Twin2_Text_0
+	release
+	end
+
+
+shadyguy:
+	face_up
+	step_end
+
+playerfacewaitup:
+	face_down
+	step_end
+
+rivalstopsplayer1:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	face_up
+	step_end
+
+rivalstopsplayer2:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	face_up
+	step_end
+
+rivalstopsplayer3:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+rivalstopsplayer4:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_right
+	face_up
+	step_end
+
+LittlerootTown_EventScript_RivalBattle1_Text_0:
+	.string "Sylvia: Wait up!!$"
+
+LittlerootTown_EventScript_RivalBattle1_Text_1:
+	.string "Sylvia: {PLAYER}, I think we should\n"
+	.string "battle to kick off our new journey.\l"
+	.string "Don't you agree?$"
+
+LittlerootTown_EventScript_RivalBattle1_Text_2:
+	.string "Sylvia: I knew you'd be down!$"
+
+LittlerootTown_EventScript_RivalBattle1_Text_3:
+	.string "Sylvia: Oh... okay, that's fair. I'll be\n"
+	.string "here for a little while longer so let me\l"
+	.string "know if you get the urge.$"
+
+seeyalater_Text_0:
+	.string "Sylvia: I will be heading off the island\n"
+	.string "soon, I still gotta collect some things\l"
+	.string "before I head off. Please take care\l"
+	.string "until we meet next time, {PLAYER}.$"
+
+LittlerootTown_EventScript_Rival_Text_0:
+	.string "Sylvia: Changed your mind about the\n"
+	.string "battle?$"
+
+LittlerootTown_EventScript_Rival_Text_1:
+	.string "Sylvia: There's a lot of Pokemon to be\n"
+	.string "documented throughout the Trawno\l"
+	.string "region. We should keep in contact\l"
+	.string "during our journey to help locate as\l"
+	.string "many as possible.$"
+
+LittlerootTown_EventScript_shadyguy_Text_0:
+	.string "I'm the groundskeeper here for Prof.\n"
+	.string "Buckeye. He told me to clean around the\l"
+	.string "entrance to the island's only land exit,\l"
+	.string "so please allow me to finish.$"
+
+LittlerootTown_EventScript_Twin2_Text_0:
+	.string "This small island formed after an\n"
+	.string "underwater volcano erupted in the\l"
+	.string "past.$"
+
+May_Intro::
+	.string "Here goes our first battle!$"
+
+May_Outro::
+	.string "Heh... Good work {PLAYER}.$"

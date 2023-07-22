@@ -1,145 +1,58 @@
-.equ LOCALID_WANDAS_BF, 1
-.set LOCALID_BRINEY, 5
-.set LOCALID_GRUNT, 6
-.set LOCALID_PEEKO, 7
-.equ LOCALID_WANDA, 10
+.set LOCALID_WANDA, 6
+.set LOCALID_WANDAS_BF, 7
 
 RusturfTunnel_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, RusturfTunnel_OnTransition
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, RusturfTunnel_OnFrame
 	.byte 0
 
 RusturfTunnel_OnFrame:
-	map_script_2 VAR_RUSTURF_TUNNEL_STATE, 4, RusturfTunnel_EventScript_ClearTunnelScene
-	map_script_2 VAR_RUSTURF_TUNNEL_STATE, 5, RusturfTunnel_EventScript_ClearTunnelScene
 	.2byte 0
 
 RusturfTunnel_OnTransition:
-	call_if_eq VAR_RUSTURF_TUNNEL_STATE, 2, RusturfTunnel_EventScript_SetAquaGruntAndPeekoPos
 	end
 
 RusturfTunnel_EventScript_SetAquaGruntAndPeekoPos::
-	setobjectxyperm LOCALID_PEEKO, 13, 4
-	setobjectxyperm LOCALID_GRUNT, 13, 5
 	return
 
 RusturfTunnel_EventScript_Wanda::
-	lock
-	faceplayer
-	msgbox RusturfTunnel_Text_BoyfriendOnOtherSideOfRock, MSGBOX_DEFAULT
-	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
 	end
 
 RusturfTunnel_EventScript_WandasBoyfriend::
-	lock
-	faceplayer
-	goto_if_set FLAG_TEMP_1, RusturfTunnel_EventScript_AlreadySpokenTo
-	setflag FLAG_TEMP_1
-	msgbox RusturfTunnel_Text_WhyCantTheyKeepDigging, MSGBOX_DEFAULT
-	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
 	end
 
 RusturfTunnel_EventScript_AlreadySpokenTo::
-	msgbox RusturfTunnel_Text_ToGetToVerdanturf, MSGBOX_DEFAULT
-	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
 	end
 
 RusturfTunnel_EventScript_ClearTunnelScene::
-	lockall
-	call_if_eq VAR_TEMP_1, 1, RusturfTunnel_EventScript_FaceWandasBoyfriend1
-	call_if_eq VAR_TEMP_1, 2, RusturfTunnel_EventScript_FaceWandasBoyfriend2
-	call_if_eq VAR_TEMP_1, 3, RusturfTunnel_EventScript_FaceWandasBoyfriend3
-	call RusturfTunnel_EventScript_WandasBoyfriendNotice
-	msgbox RusturfTunnel_Text_YouShatteredBoulderTakeHM, MSGBOX_DEFAULT
-	call_if_eq VAR_TEMP_1, 2, RusturfTunnel_EventScript_WandasBoyfriendApproachPlayer
-	call_if_eq VAR_TEMP_1, 3, RusturfTunnel_EventScript_WandasBoyfriendApproachPlayer
-	giveitem ITEM_HM04
-	setflag FLAG_RECEIVED_HM04
-	msgbox RusturfTunnel_Text_ExplainStrength, MSGBOX_DEFAULT
-	closemessage
-	call_if_eq VAR_TEMP_1, 1, RusturfTunnel_EventScript_BoyfriendApproachWanda1
-	call_if_eq VAR_TEMP_1, 2, RusturfTunnel_EventScript_BoyfriendApproachWanda2
-	call_if_eq VAR_TEMP_1, 3, RusturfTunnel_EventScript_BoyfriendApproachWanda3
-	msgbox RusturfTunnel_Text_WandaReunion, MSGBOX_DEFAULT
-	closemessage
-	call_if_eq VAR_TEMP_1, 1, RusturfTunnel_EventScript_WandaAndBoyfriendExit1
-	call_if_eq VAR_TEMP_1, 2, RusturfTunnel_EventScript_WandaAndBoyfriendExit
-	call_if_eq VAR_TEMP_1, 3, RusturfTunnel_EventScript_WandaAndBoyfriendExit
-	call RusturfTunnel_EventScript_SetRusturfTunnelOpen
-	releaseall
 	end
 
 RusturfTunnel_EventScript_BoyfriendApproachWanda1::
-	applymovement OBJ_EVENT_ID_PLAYER, RusturfTunnel_Movement_PlayerWatchBoyfriend1
-	applymovement LOCALID_WANDAS_BF, RusturfTunnel_Movement_BoyfriendApproachWanda1
-	waitmovement 0
 	return
 
 RusturfTunnel_EventScript_BoyfriendApproachWanda2::
-	applymovement OBJ_EVENT_ID_PLAYER, RusturfTunnel_Movement_PlayerWatchBoyfriend
-	applymovement LOCALID_WANDAS_BF, RusturfTunnel_Movement_BoyfriendApproachWanda
-	waitmovement 0
-	applymovement LOCALID_WANDA, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
 	return
 
 RusturfTunnel_EventScript_BoyfriendApproachWanda3::
-	applymovement OBJ_EVENT_ID_PLAYER, RusturfTunnel_Movement_PlayerWatchBoyfriend
-	applymovement LOCALID_WANDAS_BF, RusturfTunnel_Movement_BoyfriendApproachWanda
-	waitmovement 0
-	applymovement LOCALID_WANDA, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
 	return
 
 RusturfTunnel_EventScript_FaceWandasBoyfriend1::
-	applymovement LOCALID_WANDAS_BF, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
 	return
 
 RusturfTunnel_EventScript_FaceWandasBoyfriend2::
-	applymovement LOCALID_WANDAS_BF, RusturfTunnel_Movement_BoyfriendFaceRight
-	waitmovement 0
 	return
 
 RusturfTunnel_EventScript_FaceWandasBoyfriend3::
 	return
 
 RusturfTunnel_EventScript_WandasBoyfriendApproachPlayer::
-	closemessage
-	applymovement LOCALID_WANDAS_BF, RusturfTunnel_Movement_WandasBoyfriendApproachPlayer
-	waitmovement 0
 	return
 
 RusturfTunnel_EventScript_WandaAndBoyfriendExit1::
-	applymovement LOCALID_WANDA, RusturfTunnel_Movement_WandaExit1
-	applymovement LOCALID_WANDAS_BF, RusturfTunnel_Movement_WandasBoyfriendExit1
-	waitmovement 0
 	return
 
 RusturfTunnel_EventScript_WandaAndBoyfriendExit::
-	applymovement OBJ_EVENT_ID_PLAYER, RusturfTunnel_Movement_PlayerWatchWandaExit
-	applymovement LOCALID_WANDA, RusturfTunnel_Movement_WandaExit
-	applymovement LOCALID_WANDAS_BF, RusturfTunnel_Movement_WandasBoyfriendExit
-	waitmovement 0
 	return
 
 RusturfTunnel_EventScript_WandasBoyfriendNotice::
-	playse SE_PIN
-	applymovement LOCALID_WANDAS_BF, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_WANDAS_BF, Common_Movement_Delay48
-	waitmovement 0
 	return
 
 RusturfTunnel_Movement_WandaExit1:
@@ -273,16 +186,6 @@ RusturfTunnel_EventScript_TunnelBlockagePos3::
 	end
 
 RusturfTunnel_EventScript_AquaGruntBackUp::
-	lockall
-	msgbox RusturfTunnel_Text_ComeAndGetSome, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_GRUNT, RusturfTunnel_Movement_GruntAndPeekoBackUp
-	applymovement LOCALID_PEEKO, RusturfTunnel_Movement_GruntAndPeekoBackUp
-	waitmovement 0
-	copyobjectxytoperm LOCALID_GRUNT
-	copyobjectxytoperm LOCALID_PEEKO
-	setvar VAR_RUSTURF_TUNNEL_STATE, 3
-	releaseall
 	end
 
 RusturfTunnel_Movement_GruntAndPeekoBackUp:
@@ -292,57 +195,9 @@ RusturfTunnel_Movement_GruntAndPeekoBackUp:
 	step_end
 
 RusturfTunnel_EventScript_Peeko::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_WINGULL, CRY_MODE_NORMAL
-	msgbox RusturfTunnel_Text_Peeko, MSGBOX_DEFAULT
-	waitmoncry
-	release
 	end
 
 RusturfTunnel_EventScript_Grunt::
-	lock
-	faceplayer
-	playbgm MUS_ENCOUNTER_AQUA, FALSE
-	msgbox RusturfTunnel_Text_GruntIntro, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_GRUNT_RUSTURF_TUNNEL, RusturfTunnel_Text_GruntDefeat
-	msgbox RusturfTunnel_Text_GruntTakePackage, MSGBOX_DEFAULT
-	giveitem ITEM_DEVON_PARTS
-	closemessage
-	applymovement OBJ_EVENT_ID_PLAYER, RusturfTunnel_Movement_PushPlayerAsideForGrunt
-	applymovement LOCALID_GRUNT, RusturfTunnel_Movement_GruntEscape
-	waitmovement 0
-	removeobject LOCALID_GRUNT
-	delay 50
-	addobject LOCALID_BRINEY
-	applymovement LOCALID_BRINEY, RusturfTunnel_Movement_BrineyApproachPeeko1
-	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, RusturfTunnel_Movement_PlayerMoveAsideForBriney
-	applymovement LOCALID_BRINEY, RusturfTunnel_Movement_BrineyApproachPeeko2
-	waitmovement 0
-	msgbox RusturfTunnel_Text_PeekoGladToSeeYouSafe, MSGBOX_DEFAULT
-	applymovement LOCALID_BRINEY, Common_Movement_FacePlayer
-	waitmovement 0
-	message RusturfTunnel_Text_ThankYouLetsGoHomePeeko
-	waitmessage
-	waitse
-	playmoncry SPECIES_WINGULL, CRY_MODE_NORMAL
-	waitbuttonpress
-	waitmoncry
-	closemessage
-	applymovement OBJ_EVENT_ID_PLAYER, RusturfTunnel_Movement_PlayerWatchBrineyExit
-	applymovement LOCALID_BRINEY, RusturfTunnel_Movement_BrineyExit
-	applymovement LOCALID_PEEKO, RusturfTunnel_Movement_PeekoExit
-	waitmovement 0
-	removeobject LOCALID_BRINEY
-	removeobject LOCALID_PEEKO
-	clearflag FLAG_DEVON_GOODS_STOLEN
-	setflag FLAG_RECOVERED_DEVON_GOODS
-	setvar VAR_RUSTBORO_CITY_STATE, 4
-	setvar VAR_BRINEY_HOUSE_STATE, 1
-	setflag FLAG_HIDE_ROUTE_116_MR_BRINEY
-	release
 	end
 
 RusturfTunnel_Movement_PushPlayerAsideForGrunt:
@@ -530,3 +385,21 @@ RusturfTunnel_Text_MikePostBattle:
 	.string "protect POKéMON, right?\l"
 	.string "There's a feel-good story!$"
 
+RusturfTunnel_EventScript_TrainerCalvin::
+	trainerbattle_single TRAINER_CALVIN_1, calvinintro, calvinoutro
+	msgbox RusturfTunnel_EventScript_TrainerCalvin_Text_0, MSGBOX_AUTOCLOSE
+	waitmessage
+	end
+
+
+RusturfTunnel_EventScript_TrainerCalvin_Text_0:
+	.string "Now I gotta go back home to heal!$"
+
+calvinintro::
+	.string "I am on the way to visit the Prof. I was\n"
+	.string "told he can evaluate a Pokemon's\l"
+	.string "health!$"
+
+calvinoutro::
+	.string "You probably learned those tactics\n"
+	.string "from the Prof. right?$"

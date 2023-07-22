@@ -14,19 +14,14 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_MAUVILLE_CITY",
+      "map": "MAP_ROUTE110",
+      "offset": -9,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_PACIFIDLOG_TOWN",
       "offset": 0,
       "direction": "down"
-    },
-    {
-      "map": "MAP_ROUTE113",
-      "offset": 0,
-      "direction": "left"
-    },
-    {
-      "map": "MAP_ROUTE112",
-      "offset": 20,
-      "direction": "left"
     }
   ],
   "object_events": [
@@ -149,8 +144,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 27,
-      "y": 69,
+      "x": 29,
+      "y": 71,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_UP_RIGHT",
       "movement_range_x": 2,

@@ -14,14 +14,14 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_SLATEPORT_CITY",
+      "map": "MAP_LILYCOVE_CITY",
       "offset": 0,
-      "direction": "up"
+      "direction": "left"
     },
     {
       "map": "MAP_ROUTE108",
-      "offset": 40,
-      "direction": "left"
+      "offset": -18,
+      "direction": "right"
     }
   ],
   "object_events": [
@@ -347,7 +347,9 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+
+  ],
   "bg_events": [
     {
       "type": "sign",

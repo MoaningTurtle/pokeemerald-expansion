@@ -14,14 +14,14 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_ROUTE105",
-      "offset": 0,
+      "map": "MAP_ROUTE107",
+      "offset": -18,
       "direction": "up"
     },
     {
-      "map": "MAP_DEWFORD_TOWN",
-      "offset": 60,
-      "direction": "down"
+      "map": "MAP_LAVARIDGE_TOWN",
+      "offset": -20,
+      "direction": "right"
     }
   ],
   "object_events": [
@@ -93,14 +93,23 @@
   ],
   "warp_events": [
     {
-      "x": 48,
-      "y": 16,
+      "x": 52,
+      "y": 27,
       "elevation": 0,
-      "dest_map": "MAP_GRANITE_CAVE_1F",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_UNDERWATER_MARINE_CAVE",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 53,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_UNDERWATER_MARINE_CAVE",
+      "dest_warp_id": "5"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+
+  ],
   "bg_events": [
     {
       "type": "hidden_item",
