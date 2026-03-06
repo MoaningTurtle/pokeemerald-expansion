@@ -1,0 +1,110 @@
+raw`
+FallarborTown_MapScripts::
+	.byte 0
+`
+
+script FallarborTown_EventScript_Nerd {
+	lock
+	faceplayer
+	msgbox(format("This is horrible! I dropped my last few grams into the pond..."))
+	release
+	end
+}
+
+script FallarborTown_EventScript_SilkLady {
+	lock
+	faceplayer
+	if(flag(FLAG_BIRCH_AIDE_MET) == TRUE) {
+		msgbox(format("Your face looks rather... normal, so that scarf could help you."))
+	}
+	else {
+		msgbox(format("You certainly seem like the type who'd enjoy a nice silky scarf. Here, take this one!"))
+		giveitem(ITEM_SILK_SCARF, 1)
+		setflag(FLAG_BIRCH_AIDE_MET)
+	}
+	release
+	end
+}
+
+script FallarborTown_EventScript_CoolGuy {
+	lock
+	faceplayer
+	msgbox(format("Mildrem is a master of grass type Pokemon. She's a good trainer so I would prepare yourself if you plan on challenging her. "))
+	release
+	end
+}
+
+script FallarborTown_EventScript_OldMan {
+	lock
+	faceplayer
+	msgbox(format("I've come from Newton Falls to check out the forest wildlife around here. Such a vast amount of diversity here in Trawno."))
+	release
+	end
+}
+
+script FallarborTown_EventScript_WalkingLady {
+	lock
+	faceplayer
+	msgbox(format("My husband is a master of Pokemon moves, but he doesn't seem interested in learning any of my moves."))
+	release
+	end
+}
+
+script FallarborTown_EventScript_OldRodMan {
+	lock
+	faceplayer
+	if(flag(FLAG_RECEIVED_OLD_ROD) == TRUE) 
+	{
+		msgbox(format("Gotta love the ol' art of fishin'."))
+	}
+	else
+	{
+		msgbox(format("Woah bro! I see you checking out my new rod! Nice, huh? Bet you'd like one yourself, huh?"), MSGBOX_YESNO) 
+		if(var(VAR_RESULT) == YES) {
+			msgbox(format("Well I don't exactly have an extra one of these to give you, but how about you take my old rod instead?"))
+			giveitem(ITEM_OLD_ROD, 1)
+			setflag(FLAG_RECEIVED_OLD_ROD)
+			msgbox(format("Take care of it now, thing lasted me years."))
+		}
+		else {
+			msgbox(format("Oh... Okay... Keep starin' at my rod then."))
+		}
+	}
+	turnobject(7,2)
+	release
+	end
+}
+
+script FallarborTown_EventScript_TownSign {
+	msgbox(format("Edgewood City: A Green Good Time!"), MSGBOX_SIGN)
+}
+
+script FallarborTown_EventScript_MoveRelearnerSign {
+	msgbox(format("Relearner Residence"), MSGBOX_SIGN)
+}
+
+script FallarborTown_EventScript_SweetAppleItemBall {
+	finditem(ITEM_SWEET_APPLE,1)
+}
+
+script FallarborTown_EventScript_TMItemBall {
+	finditem(ITEM_TM11,1)
+}
+
+script FallarborTown_EventScript_HPUPBall {
+	finditem(ITEM_HP_UP,1)
+}
+
+script FallarborTown_EventScript_GymLocked {
+	lock
+	turnobject(OBJ_EVENT_ID_PLAYER, 2)
+	msgbox(format("A sign notes that the gym is currently closed."))
+	applymovement (OBJ_EVENT_ID_PLAYER, gymmove)
+	waitmovement(0)
+	release
+	end
+}
+
+movement gymmove {
+	walk_down
+}

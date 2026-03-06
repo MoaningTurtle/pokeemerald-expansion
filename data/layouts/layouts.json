@@ -285,9 +285,9 @@
       "id": "LAYOUT_ROUTE113",
       "name": "Route113_Layout",
       "width": 100,
-      "height": 20,
+      "height": 50,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Fallarbor",
+      "secondary_tileset": "gTileset_Mossdeep",
       "border_filepath": "data/layouts/Route113/border.bin",
       "blockdata_filepath": "data/layouts/Route113/map.bin"
     },
@@ -3837,17 +3837,17 @@
       "width": 13,
       "height": 10,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_BattleTent",
+      "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/BattleTentLobby/border.bin",
       "blockdata_filepath": "data/layouts/BattleTentLobby/map.bin"
     },
     {
       "id": "LAYOUT_BATTLE_TENT_CORRIDOR",
       "name": "BattleTentCorridor_Layout",
-      "width": 5,
+      "width": 13,
       "height": 8,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_BattleTent",
+      "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/BattleTentCorridor/border.bin",
       "blockdata_filepath": "data/layouts/BattleTentCorridor/map.bin"
     },
@@ -4420,6 +4420,16 @@
       "secondary_tileset": "gTileset_EverGrande",
       "border_filepath": "data/layouts/NewMap1/border.bin",
       "blockdata_filepath": "data/layouts/NewMap1/map.bin"
+    },
+    {
+      "id": "LAYOUT_FALLARBOR_TOWN_GYM",
+      "name": "FallarborTown_Gym_Layout",
+      "width": 11,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SecretBaseTree",
+      "border_filepath": "data/layouts/FallarborTown_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/FallarborTown_Gym/map.bin"
     }
   ]
 }

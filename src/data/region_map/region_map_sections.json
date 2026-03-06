@@ -130,7 +130,7 @@
     },
     {
       "map_section": "MAPSEC_ROUTE_101",
-      "name": "ROUTE 101",
+      "name": "Route 12",
       "x": 16,
       "y": 10,
       "width": 1,
@@ -163,8 +163,8 @@
     {
       "map_section": "MAPSEC_ROUTE_105",
       "name": "ROUTE 105",
-      "x": 0,
-      "y": 10,
+      "x": 4,
+      "y": 7,
       "width": 1,
       "height": 3
     },
@@ -474,9 +474,9 @@
     },
     {
       "map_section": "MAPSEC_PETALBURG_WOODS",
-      "name": "PETALBURG WOODS",
-      "x": 0,
-      "y": 8,
+      "name": "Calm Woods",
+      "x": 13,
+      "y": 3,
       "width": 1,
       "height": 1
     },
@@ -554,9 +554,9 @@
     },
     {
       "map_section": "MAPSEC_UNDERWATER_SEAFLOOR_CAVERN",
-      "name": "UNDERWATER",
+      "name": "vsav",
       "x": 24,
-      "y": 9,
+      "y": 7,
       "width": 1,
       "height": 1
     },
@@ -1634,9 +1634,9 @@
     },
     {
       "map_section": "MAPSEC_UNDERWATER_MARINE_CAVE",
-      "name": "UNDERWATER",
-      "x": 0,
-      "y": 0,
+      "name": "Edgewood Forest",
+      "x": 16,
+      "y": 7,
       "width": 1,
       "height": 1
     },

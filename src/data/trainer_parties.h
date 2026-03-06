@@ -2556,10 +2556,10 @@ static const struct TrainerMonNoItemDefaultMoves sParty_Bernie5[] = {
 
 static const struct TrainerMonNoItemCustomMoves sParty_Drew[] = {
     {
-    .iv = 0,
-    .lvl = 23,
-    .species = SPECIES_SANDSHREW,
-    .moves = {MOVE_DIG, MOVE_SAND_ATTACK, MOVE_POISON_STING, MOVE_SLASH}
+    .iv = 100,
+    .lvl = 9,
+    .species = SPECIES_SKIDDO,
+    .moves = {MOVE_VINE_WHIP, MOVE_TACKLE, MOVE_BULLET_SEED, MOVE_TAIL_WHIP}
     }
 };
 
@@ -3615,8 +3615,8 @@ static const struct TrainerMonItemCustomMoves sParty_Juan1[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_Jerry1[] = {
     {
     .iv = 10,
-    .lvl = 9,
-    .species = SPECIES_RALTS,
+    .lvl = 8,
+    .species = SPECIES_MUNCHLAX,
     }
 };
 
@@ -7081,8 +7081,13 @@ static const struct TrainerMonNoItemDefaultMoves sParty_Isaac1[] = {
 static const struct TrainerMonNoItemDefaultMoves sParty_Davis[] = {
     {
     .iv = 0,
-    .lvl = 27,
-    .species = SPECIES_PINSIR,
+    .lvl = 6,
+    .species = SPECIES_KRICKETOT,
+    },
+    {
+    .iv = 0,
+    .lvl = 6,
+    .species = SPECIES_NINCADA,  
     }
 };
 
@@ -7993,14 +7998,14 @@ static const struct TrainerMonNoItemDefaultMoves sParty_MaxieMtChimney[] = {
 
 static const struct TrainerMonNoItemDefaultMoves sParty_Tiana[] = {
     {
-    .iv = 0,
-    .lvl = 4,
-    .species = SPECIES_ZIGZAGOON,
+    .iv = 100,
+    .lvl = 7,
+    .species = SPECIES_FOMANTIS,
     },
     {
-    .iv = 0,
-    .lvl = 4,
-    .species = SPECIES_SHROOMISH,
+    .iv = 100,
+    .lvl = 7,
+    .species = SPECIES_BELLSPROUT,
     }
 };
 
@@ -8151,7 +8156,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_Rick[] = {
     {
     .iv = 0,
     .lvl = 4,
-    .species = SPECIES_WURMPLE,
+    .species = SPECIES_CATERPIE,
+    },
+    {
+    .iv = 0,
+    .lvl = 5,
+    .species = SPECIES_WEEDLE,
     }
 };
 

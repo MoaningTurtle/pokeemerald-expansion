@@ -1,0 +1,36 @@
+mapscripts FallarborTown_Gym_MapScripts {
+
+}
+
+script FallarborTown_Gym_EventScript_lass {
+    trainerbattle_single(TRAINER_TIANA, tianaintro, tianaoutro)
+	msgbox(format("When I'm done with this project, I'll have to make my way back to the city."), MSGBOX_AUTOCLOSE)
+	waitmessage
+	end
+}
+
+script FallarborTown_Gym_EventScript_camper {
+    trainerbattle_single(TRAINER_DREW, drewintro, drewoutro)
+	msgbox(format("When I'm done with this project, I'll have to make my way back to the city."), MSGBOX_AUTOCLOSE)
+	waitmessage
+	end
+}
+
+script FallarborTown_Gym_EventScript_Mildrem {
+    lock
+    faceplayer
+    msgbox(format("Welcome, {PLAYER}! It seems you've bested my students so good job on that. I suppose you wanna challenge me now, huh?"))
+    trainerbattle(TRAINER_BATTLE_CONTINUE_SCRIPT, TRAINER_MAY_ROUTE_103_TREECKO, 8, mildremintro, mildremoutro, getbadge1)
+}
+
+script getbadge1 {
+    
+}
+
+text mildremintro {
+    format("Then let's begin! I won't be goin' down so easily!")
+}
+
+text mildremoutro {
+    format("")
+}

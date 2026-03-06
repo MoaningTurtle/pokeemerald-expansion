@@ -1,0 +1,114 @@
+raw `
+Underwater_MarineCave_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, Underwater_MarineCave_OnResume
+	map_script MAP_SCRIPT_ON_TRANSITION, Underwater_MarineCave_OnTransition
+	.byte 0
+
+Underwater_MarineCave_OnTransition:
+	end
+
+Underwater_MarineCave_OnResume:
+	end
+`
+script MeetMildrem {
+	applymovement(1, Mildremnotices)
+	waitmovement(1)
+	msgbox(format("???: Come to relax in the peaceful forest scenery too?"))
+	closemessage
+	applymovement(OBJ_EVENT_ID_PLAYER, Mildremlistens)
+	waitmovement(OBJ_EVENT_ID_PLAYER)
+	msgbox(format("???: Haha! You're looking for the Edgewood Gym Leader? That'd be me, and the name's Mildrem. Nice to meet you... {PLAYER}. I'll be heading back to the gym now and sorry for stepping out, I just love the quiet forest. I look forward to battling soon!"))
+	closemessage
+	applymovement(1, Mildremleaves)
+	waitmovement(1)
+	removeobject(1)
+	setflag(FLAG_DECLINED_BIKE)
+	setvar(VAR_UNUSED_0x408B, 1)
+	release
+	end
+}	
+
+script Underwater_MarineCave_EventScript_MeetMildrem1 {
+	lock
+	applymovement(OBJ_EVENT_ID_PLAYER, playermovetopos1)
+	waitmovement(OBJ_EVENT_ID_PLAYER)
+	call (MeetMildrem)
+}
+
+script Underwater_MarineCave_EventScript_MeetMildrem2 {
+	lock
+	applymovement(OBJ_EVENT_ID_PLAYER, playermovetopos2)
+	waitmovement(OBJ_EVENT_ID_PLAYER)
+	call (MeetMildrem)
+}
+
+script Underwater_MarineCave_EventScript_AntidoteBall {
+	finditem(ITEM_ANTIDOTE,1)
+}
+
+script Underwater_MarineCave_EventScript_BigRootBall {
+	finditem(ITEM_BIG_ROOT,1)
+}
+
+script Underwater_MarineCave_EventScript_TrainerDavis {
+	trainerbattle_single(TRAINER_DAVIS, davisintro, davisoutro)
+	msgbox(format("This forest holds a ton of different Bug Pokemon."), MSGBOX_AUTOCLOSE)
+	waitmessage
+	end
+}
+
+script Underwater_MarineCave_EventScript_TrainerJerry {
+	trainerbattle_single(TRAINER_JERRY_1, jerryintro, jerryoutro)
+	msgbox(format("When I'm done with this project, I'll have to make my way back to the city."), MSGBOX_AUTOCLOSE)
+	waitmessage
+	end
+}
+
+script Underwater_MarineCave_EventScript_TrainerRick {
+	trainerbattle_single(TRAINER_RICK, rickintro, rickoutro)
+	msgbox(format("There are more ways to store Bug Pokemon than in Pokeballs."), MSGBOX_AUTOCLOSE)
+	waitmessage
+	end
+}
+
+movement playermovetopos1 {
+	walk_right
+}
+movement playermovetopos2 {
+	walk_right
+	walk_up
+	face_right
+}
+movement Mildremnotices {
+	delay_16
+	EMOTE_EXCLAMATION_MARK
+	face_left
+	delay_8
+	walk_left*3
+}
+movement Mildremlistens {
+	emote_question_mark
+	delay_64
+}
+movement Mildremleaves {
+	walk_down
+	walk_left*9
+}
+text davisintro {
+	format("I think more people should accept Bug Pokemon, and I'm here to show you why!")
+}
+text davisoutro {
+	format("Well, I still think they're cool...")
+}
+text jerryintro {
+	format("I'm supposed to be doing a school project, but battling is so much more fun!")
+}
+text jerryoutro {
+	format("Back to work I guess.")
+}
+text rickintro {
+	format("Have you ever felt the tiny little bug legs on yourself?")
+}
+text rickoutro {
+	format("My Pokemon were never trained for battle.")
+}

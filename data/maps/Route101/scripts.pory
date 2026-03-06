@@ -1,0 +1,51 @@
+raw `
+Route101_MapScripts::
+	.byte 0
+`
+
+script Route101_EventScript_Fisherman {
+	lock
+	faceplayer
+	msgbox(format("I need to stop drinking, so I come here to fish but this is making me want to drink more!"))
+	release
+	end
+}
+
+script Route101_EventScript_Fatman {
+	lock
+	faceplayer
+	msgbox(format("My kitten stopped answering me so now I'm considering jumping into the Edgewood ocean."))
+	release
+	end
+}
+
+script Route101_EventScript_TrainerBilly {
+	trainerbattle_single(TRAINER_BILLY, billyintro, billyoutro)
+	msgbox(format("I don't wanna be a trainer anymore."), MSGBOX_AUTOCLOSE)
+	waitmessage
+	end
+}
+
+script Route101_EventScript_TrainerHaley {
+	trainerbattle_single(TRAINER_HALEY_2, haleyintro, haleyoutro)
+	msgbox(format("I mustn't stop 'til I have a pump."), MSGBOX_AUTOCLOSE)
+	waitmessage
+	end
+}
+
+script Route101_EventScript_RevivalHerb {
+	finditem(ITEM_REVIVAL_HERB,1)
+}
+
+text billyintro {
+	format("WOAH! Stop right there! I'm gonna battle you!")
+}
+text billyoutro {
+	format("That wasn't fair. You...you cheated!")
+}
+text haleyintro {
+	format("I keep jogging to keep it juicy, but a quick battle wouldn't hurt.")
+}
+text haleyoutro {
+	format("Oh well, back to the grind.")
+}
