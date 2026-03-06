@@ -36,6 +36,8 @@ static u32 CB2_HandleCallExitInput(struct Pokenav_MatchCallMenu *);
 static u32 LoopedTask_BuildMatchCallList(s32);
 static bool32 ShouldDoNearbyMessage(void);
 
+static const u8 gText_CallCantBeMadeHere[] = _("A call can't be made from here.");
+
 #include "data/text/match_call_messages.h"
 
 static const u8 sMatchCallOptionsNoCheckPage[] =
@@ -261,7 +263,7 @@ static u32 LoopedTask_BuildMatchCallList(s32 taskState)
 bool32 IsRematchEntryRegistered(int rematchIndex)
 {
     if (rematchIndex < REMATCH_TABLE_ENTRIES)
-        return FlagGet(FLAG_MATCH_CALL_REGISTERED + rematchIndex);
+        return FlagGet(TRAINER_REGISTERED_FLAGS_START + rematchIndex);
 
     return FALSE;
 }
@@ -278,22 +280,19 @@ int GetNumberRegistered(void)
     return state->numRegistered;
 }
 
-// Unused
-static int GetNumSpecialTrainers(void)
+static int UNUSED GetNumSpecialTrainers(void)
 {
     struct Pokenav_MatchCallMenu *state = GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
     return state->numSpecialTrainers;
 }
 
-// Unused
-static int GetNumNormalTrainers(void)
+static int UNUSED GetNumNormalTrainers(void)
 {
     struct Pokenav_MatchCallMenu *state = GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
     return state->numRegistered - state->numSpecialTrainers;
 }
 
-// Unused
-static int GetNormalTrainerHeaderId(int index)
+static int UNUSED GetNormalTrainerHeaderId(int index)
 {
     struct Pokenav_MatchCallMenu *state = GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
     index += state->numSpecialTrainers;
@@ -309,7 +308,7 @@ struct PokenavMatchCallEntry *GetMatchCallList(void)
     return state->matchCallEntries;
 }
 
-u16 GetMatchCallMapSec(int index)
+mapsec_u16_t GetMatchCallMapSec(int index)
 {
     struct Pokenav_MatchCallMenu *state = GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
     return state->matchCallEntries[index].mapSec;
@@ -317,6 +316,7 @@ u16 GetMatchCallMapSec(int index)
 
 bool32 ShouldDrawRematchPokeballIcon(int index)
 {
+#if FREE_MATCH_CALL == FALSE
     struct Pokenav_MatchCallMenu *state = GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
     if (!state->matchCallEntries[index].isSpecialTrainer)
         index = state->matchCallEntries[index].headerId;
@@ -327,16 +327,19 @@ bool32 ShouldDrawRematchPokeballIcon(int index)
         return FALSE;
 
     return gSaveBlock1Ptr->trainerRematches[index] != 0;
+#else
+    return FALSE;
+#endif //FREE_MATCH_CALL
 }
 
-int GetMatchCallTrainerPic(int index)
+enum TrainerPicID GetMatchCallTrainerPic(int index)
 {
     int headerId;
     struct Pokenav_MatchCallMenu *state = GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
     if (!state->matchCallEntries[index].isSpecialTrainer)
     {
         index = GetTrainerIdxByRematchIdx(state->matchCallEntries[index].headerId);
-        return gTrainers[index].trainerPic;
+        return GetTrainerPicFromId(index);
     }
 
     headerId = state->matchCallEntries[index].headerId;
@@ -344,7 +347,7 @@ int GetMatchCallTrainerPic(int index)
     if (index != REMATCH_TABLE_ENTRIES)
     {
         index = GetTrainerIdxByRematchIdx(index);
-        return gTrainers[index].trainerPic;
+        return GetTrainerPicFromId(index);
     }
 
     index = MatchCall_GetOverrideFacilityClass(headerId);
@@ -406,9 +409,9 @@ void BufferMatchCallNameAndDesc(struct PokenavMatchCallEntry *matchCallEntry, u8
     if (!matchCallEntry->isSpecialTrainer)
     {
         int index = GetTrainerIdxByRematchIdx(matchCallEntry->headerId);
-        const struct Trainer *trainer = &gTrainers[index];
-        int class = trainer->trainerClass;
-        className = gTrainerClassNames[class];
+        const struct Trainer *trainer = GetTrainerStructFromId(index);
+        enum TrainerClassID class = trainer->trainerClass;
+        className = gTrainerClasses[class].name;
         trainerName = trainer->trainerName;
     }
     else
@@ -427,7 +430,7 @@ void BufferMatchCallNameAndDesc(struct PokenavMatchCallEntry *matchCallEntry, u8
     }
 }
 
-u8 GetMatchTableMapSectionId(int rematchIndex)
+mapsec_u8_t GetMatchTableMapSectionId(int rematchIndex)
 {
     int mapGroup = gRematchTable[rematchIndex].mapGroup;
     int mapNum = gRematchTable[rematchIndex].mapNum;
@@ -468,9 +471,9 @@ int GetIndexDeltaOfNextCheckPageUp(int index)
     return 0;
 }
 
-// Unused
-static bool32 HasRematchEntry(void)
+static bool32 UNUSED HasRematchEntry(void)
 {
+#if FREE_MATCH_CALL == FALSE
     int i;
 
     for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
@@ -488,12 +491,14 @@ static bool32 HasRematchEntry(void)
                 return TRUE;
         }
     }
+#endif //FREE_MATCH_CALL
 
     return FALSE;
 }
 
 static bool32 ShouldDoNearbyMessage(void)
 {
+#if FREE_MATCH_CALL == FALSE
     struct Pokenav_MatchCallMenu *state = GetSubstructPtr(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN);
     int selection = PokenavList_GetSelectedIndex();
     if (!state->matchCallEntries[selection].isSpecialTrainer)
@@ -516,6 +521,6 @@ static bool32 ShouldDoNearbyMessage(void)
             }
         }
     }
-
+#endif //FREE_MATCH_CALL
     return FALSE;
 }

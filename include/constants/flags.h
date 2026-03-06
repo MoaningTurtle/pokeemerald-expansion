@@ -1,7 +1,10 @@
 #ifndef GUARD_CONSTANTS_FLAGS_H
 #define GUARD_CONSTANTS_FLAGS_H
 
+#include "constants/trainers.h"
 #include "constants/opponents.h"
+#include "constants/rematches.h"
+
 
 // Temporary Flags
 // These temporary flags are are cleared every time a map is loaded. They are used
@@ -21,7 +24,7 @@
 #define FLAG_TEMP_B      (TEMP_FLAGS_START + 0xB)  // Unused Flag
 #define FLAG_TEMP_C      (TEMP_FLAGS_START + 0xC)  // Unused Flag
 #define FLAG_TEMP_D      (TEMP_FLAGS_START + 0xD)  // Unused Flag
-#define FLAG_TEMP_E      (TEMP_FLAGS_START + 0xE)  // Unused Flag
+#define FLAG_TEMP_E      (TEMP_FLAGS_START + 0xE)  // When set, follower pokemon won't be spawned
 #define FLAG_TEMP_F      (TEMP_FLAGS_START + 0xF)  // Unused Flag
 #define FLAG_TEMP_10     (TEMP_FLAGS_START + 0x10) // Unused Flag
 #define FLAG_TEMP_11     (TEMP_FLAGS_START + 0x11)
@@ -40,6 +43,13 @@
 #define FLAG_TEMP_1E     (TEMP_FLAGS_START + 0x1E)
 #define FLAG_TEMP_1F     (TEMP_FLAGS_START + 0x1F)
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
+#define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
+
+#if IS_FRLG
+
+#include "constants/flags_frlg.h"
+
+#else
 
 #define FLAG_UNUSED_0x020    0x20 // Unused Flag
 #define FLAG_UNUSED_0x021    0x21 // Unused Flag
@@ -121,11 +131,11 @@
 #define FLAG_UNUSED_0x068                    0x68  // Unused Flag
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
-#define FLAG_RECEIVED_HM04                   0x6A
-#define FLAG_RECEIVED_HM06                   0x6B
+#define FLAG_RECEIVED_HM_STRENGTH            0x6A
+#define FLAG_RECEIVED_HM_ROCK_SMASH          0x6B
 #define FLAG_WHITEOUT_TO_LAVARIDGE           0x6C // Set after defeating Flannery, so the player cant white out from poison before receiving Go Goggles
-#define FLAG_RECEIVED_HM05                   0x6D
-#define FLAG_RECEIVED_HM02                   0x6E
+#define FLAG_RECEIVED_HM_FLASH               0x6D
+#define FLAG_RECEIVED_HM_FLY                 0x6E
 #define FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT  0x6F
 #define FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE  0x70
 #define FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE 0x71 // Unused Flag. Used in R/S to indicate whether player defeated or caught Groudon/Kyogre in Cave of Origin.
@@ -138,9 +148,9 @@
 #define FLAG_CANCEL_BATTLE_ROOM_CHALLENGE    0x77
 
 #define FLAG_LANDMARK_MIRAGE_TOWER           0x78
-#define FLAG_RECEIVED_TM31                   0x79
-#define FLAG_RECEIVED_HM03                   0x7A
-#define FLAG_RECEIVED_HM08                   0x7B
+#define FLAG_RECEIVED_TM_BRICK_BREAK         0x79
+#define FLAG_RECEIVED_HM_SURF                0x7A
+#define FLAG_RECEIVED_HM_DIVE                0x7B
 #define FLAG_REGISTER_RIVAL_POKENAV          0x7C
 #define FLAG_DEFEATED_RIVAL_ROUTE_104        0x7D
 #define FLAG_DEFEATED_WALLY_VICTORY_ROAD     0x7E
@@ -154,7 +164,7 @@
 #define FLAG_PENDING_DAYCARE_EGG             0x86
 #define FLAG_THANKED_FOR_PLAYING_WITH_WALLY  0x87
 #define FLAG_ENABLE_FIRST_WALLY_POKENAV_CALL 0x88 // Set after defeating Wally outside Mauville Gym. Will activate a call later to register Wally.
-#define FLAG_RECEIVED_HM01                   0x89
+#define FLAG_RECEIVED_HM_CUT                 0x89
 #define FLAG_SCOTT_CALL_FORTREE_GYM          0x8A // Triggers call from Scott after defeating Winona
 #define FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY   0x8B
 #define FLAG_RECEIVED_6_SODA_POP             0x8C
@@ -182,14 +192,14 @@
 #define FLAG_CUTE_PAINTING_MADE              0xA2
 #define FLAG_SMART_PAINTING_MADE             0xA3
 #define FLAG_TOUGH_PAINTING_MADE             0xA4
-#define FLAG_RECEIVED_TM39                   0xA5
-#define FLAG_RECEIVED_TM08                   0xA6
-#define FLAG_RECEIVED_TM34                   0xA7
-#define FLAG_RECEIVED_TM50                   0xA8
-#define FLAG_RECEIVED_TM42                   0xA9
-#define FLAG_RECEIVED_TM40                   0xAA
-#define FLAG_RECEIVED_TM04                   0xAB
-#define FLAG_RECEIVED_TM03                   0xAC
+#define FLAG_RECEIVED_TM_ROCK_TOMB           0xA5
+#define FLAG_RECEIVED_TM_BULK_UP             0xA6
+#define FLAG_RECEIVED_TM_SHOCK_WAVE          0xA7
+#define FLAG_RECEIVED_TM_OVERHEAT            0xA8
+#define FLAG_RECEIVED_TM_FACADE              0xA9
+#define FLAG_RECEIVED_TM_AERIAL_ACE          0xAA
+#define FLAG_RECEIVED_TM_CALM_MIND           0xAB
+#define FLAG_RECEIVED_TM_WATER_PULSE         0xAC
 #define FLAG_HIDE_SECRET_BASE_TRAINER        0xAD
 #define FLAG_DECORATION_1                    0xAE
 #define FLAG_DECORATION_2                    0xAF
@@ -226,7 +236,7 @@
 #define FLAG_ENCOUNTERED_LATIAS_OR_LATIOS    0xCE
 #define FLAG_MET_ARCHIE_METEOR_FALLS         0xCF
 #define FLAG_GOT_BASEMENT_KEY_FROM_WATTSON   0xD0
-#define FLAG_GOT_TM24_FROM_WATTSON           0xD1
+#define FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON 0xD1
 #define FLAG_FAN_CLUB_STRENGTH_SHARED        0xD2 // Set when you rate the strength of another trainer in Lilycove's Trainer Fan Club.
 #define FLAG_DEFEATED_RIVAL_RUSTBORO         0xD3
 #define FLAG_RECEIVED_RED_OR_BLUE_ORB        0xD4
@@ -248,15 +258,15 @@
 #define FLAG_RECEIVED_STARTER_DOLL           0xE2
 #define FLAG_RECEIVED_GOOD_ROD               0xE3
 #define FLAG_REGI_DOORS_OPENED               0xE4
-#define FLAG_RECEIVED_TM27                   0xE5
-#define FLAG_RECEIVED_TM36                   0xE6
-#define FLAG_RECEIVED_TM05                   0xE7
-#define FLAG_RECEIVED_TM19                   0xE8
+#define FLAG_RECEIVED_TM_RETURN              0xE5
+#define FLAG_RECEIVED_TM_SLUDGE_BOMB         0xE6
+#define FLAG_RECEIVED_TM_ROAR                0xE7
+#define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
 
 #define FLAG_UNUSED_0x0E9                    0xE9 // Unused Flag
 
-#define FLAG_RECEIVED_TM44                   0xEA
-#define FLAG_RECEIVED_TM45                   0xEB
+#define FLAG_RECEIVED_TM_REST                0xEA
+#define FLAG_RECEIVED_TM_ATTRACT             0xEB
 #define FLAG_RECEIVED_GLASS_ORNAMENT         0xEC
 #define FLAG_RECEIVED_SILVER_SHIELD          0xED
 #define FLAG_RECEIVED_GOLD_SHIELD            0xEE
@@ -281,16 +291,16 @@
 #define FLAG_RECEIVED_OLD_ROD                0x101 // Set after receiving Old Rod in Edgewood City (IN USE)
 #define FLAG_RECEIVED_COIN_CASE              0x102
 #define FLAG_RETURNED_RED_OR_BLUE_ORB        0x103
-#define FLAG_RECEIVED_TM49                   0x104
-#define FLAG_RECEIVED_TM28                   0x105
-#define FLAG_RECEIVED_TM09                   0x106
+#define FLAG_RECEIVED_TM_SNATCH              0x104
+#define FLAG_RECEIVED_TM_DIG                 0x105
+#define FLAG_RECEIVED_TM_BULLET_SEED         0x106
 #define FLAG_ENTERED_ELITE_FOUR              0x107
-#define FLAG_RECEIVED_TM10                   0x108
-#define FLAG_RECEIVED_TM41                   0x109
+#define FLAG_RECEIVED_TM_HIDDEN_POWER        0x108
+#define FLAG_RECEIVED_TM_TORMENT             0x109
 #define FLAG_RECEIVED_LAVARIDGE_EGG          0x10A
 #define FLAG_RECEIVED_REVIVED_FOSSIL_MON     0x10B
 #define FLAG_SECRET_BASE_REGISTRY_ENABLED    0x10C
-#define FLAG_RECEIVED_TM46                   0x10D
+#define FLAG_RECEIVED_TM_THIEF               0x10D
 #define FLAG_CONTEST_SKETCH_CREATED          0x10E  // Set but never read
 #define FLAG_EVIL_TEAM_ESCAPED_STERN_SPOKE   0x10F
 #define FLAG_RECEIVED_EXP_SHARE              0x110
@@ -333,7 +343,7 @@
 #define FLAG_MET_MAXIE_SOOTOPOLIS            0x135
 #define FLAG_MET_SCOTT_RUSTBORO              0x136
 #define FLAG_WALLACE_GOES_TO_SKY_PILLAR      0x137 // Set after speaking to Wallace within the Cave of Origin.
-#define FLAG_RECEIVED_HM07                   0x138
+#define FLAG_RECEIVED_HM_WATERFALL           0x138
 #define FLAG_BEAT_MAGMA_GRUNT_JAGGED_PASS    0x139
 #define FLAG_RECEIVED_AURORA_TICKET          0x13A
 #define FLAG_RECEIVED_MYSTIC_TICKET          0x13B
@@ -374,86 +384,89 @@
 #define FLAG_MET_FRONTIER_BEAUTY_MOVE_TUTOR  0x15A
 #define FLAG_MET_FRONTIER_SWIMMER_MOVE_TUTOR 0x15B
 
-// Trainer Rematch Flags
-#define FLAG_MATCH_CALL_REGISTERED           0x15C
-#define FLAG_REMATCH_ROSE                    0x15D
-#define FLAG_REMATCH_ANDRES                  0x15E
-#define FLAG_REMATCH_DUSTY                   0x15F
-#define FLAG_REMATCH_LOLA                    0x160
-#define FLAG_REMATCH_RICKY                   0x161
-#define FLAG_REMATCH_LILA_AND_ROY            0x162
-#define FLAG_REMATCH_CRISTIN                 0x163
-#define FLAG_REMATCH_BROOKE                  0x164
-#define FLAG_REMATCH_WILTON                  0x165
-#define FLAG_REMATCH_VALERIE                 0x166
-#define FLAG_REMATCH_CINDY                   0x167
-#define FLAG_REMATCH_THALIA                  0x168
-#define FLAG_REMATCH_JESSICA                 0x169
-#define FLAG_REMATCH_WINSTON                 0x16A
-#define FLAG_REMATCH_STEVE                   0x16B
-#define FLAG_REMATCH_TONY                    0x16C
-#define FLAG_REMATCH_NOB                     0x16D
-#define FLAG_REMATCH_KOJI                    0x16E
-#define FLAG_REMATCH_FERNANDO                0x16F
-#define FLAG_REMATCH_DALTON                  0x170
-#define FLAG_REMATCH_BERNIE                  0x171
-#define FLAG_REMATCH_ETHAN                   0x172
-#define FLAG_REMATCH_JOHN_AND_JAY            0x173
-#define FLAG_REMATCH_JEFFREY                 0x174
-#define FLAG_REMATCH_CAMERON                 0x175
-#define FLAG_REMATCH_JACKI                   0x176
-#define FLAG_REMATCH_WALTER                  0x177
-#define FLAG_REMATCH_KAREN                   0x178
-#define FLAG_REMATCH_JERRY                   0x179
-#define FLAG_REMATCH_ANNA_AND_MEG            0x17A
-#define FLAG_REMATCH_ISABEL                  0x17B
-#define FLAG_REMATCH_MIGUEL                  0x17C
-#define FLAG_REMATCH_TIMOTHY                 0x17D
-#define FLAG_REMATCH_SHELBY                  0x17E
-#define FLAG_REMATCH_CALVIN                  0x17F
-#define FLAG_REMATCH_ELLIOT                  0x180
-#define FLAG_REMATCH_ISAIAH                  0x181
-#define FLAG_REMATCH_MARIA                   0x182
-#define FLAG_REMATCH_ABIGAIL                 0x183
-#define FLAG_REMATCH_DYLAN                   0x184
-#define FLAG_REMATCH_KATELYN                 0x185
-#define FLAG_REMATCH_BENJAMIN                0x186
-#define FLAG_REMATCH_PABLO                   0x187
-#define FLAG_REMATCH_NICOLAS                 0x188
-#define FLAG_REMATCH_ROBERT                  0x189
-#define FLAG_REMATCH_LAO                     0x18A
-#define FLAG_REMATCH_CYNDY                   0x18B
-#define FLAG_REMATCH_MADELINE                0x18C
-#define FLAG_REMATCH_JENNY                   0x18D
-#define FLAG_REMATCH_DIANA                   0x18E
-#define FLAG_REMATCH_AMY_AND_LIV             0x18F
-#define FLAG_REMATCH_ERNEST                  0x190
-#define FLAG_REMATCH_CORY                    0x191
-#define FLAG_REMATCH_EDWIN                   0x192
-#define FLAG_REMATCH_LYDIA                   0x193
-#define FLAG_REMATCH_ISAAC                   0x194
-#define FLAG_REMATCH_GABRIELLE               0x195
-#define FLAG_REMATCH_CATHERINE               0x196
-#define FLAG_REMATCH_JACKSON                 0x197
-#define FLAG_REMATCH_HALEY                   0x198
-#define FLAG_REMATCH_JAMES                   0x199
-#define FLAG_REMATCH_TRENT                   0x19A
-#define FLAG_REMATCH_SAWYER                  0x19B
-#define FLAG_REMATCH_KIRA_AND_DAN            0x19C
-#define FLAG_REMATCH_WALLY                   0x19D
-#define FLAG_REMATCH_ROXANNE                 0x19E
-#define FLAG_REMATCH_BRAWLY                  0x19F
-#define FLAG_REMATCH_WATTSON                 0x1A0
-#define FLAG_REMATCH_FLANNERY                0x1A1
-#define FLAG_REMATCH_NORMAN                  0x1A2
-#define FLAG_REMATCH_WINONA                  0x1A3
-#define FLAG_REMATCH_TATE_AND_LIZA           0x1A4
-// Note: FLAG_REMATCH_JUAN is handled by FLAG_ENABLE_JUAN_MATCH_CALL instead.
-#define FLAG_REMATCH_SIDNEY                  0x1A5
-#define FLAG_REMATCH_PHOEBE                  0x1A6
-#define FLAG_REMATCH_GLACIA                  0x1A7
-#define FLAG_REMATCH_DRAKE                   0x1A8
-#define FLAG_REMATCH_WALLACE                 0x1A9
+// Flags for whether a rematchable trainer has been registered in the player's Match Call.
+// Most are used implicitly by adding their REMATCH_* id to TRAINER_REGISTERED_FLAGS_START.
+// Some Match Call entries (like those for gym leaders, Wally, and all non-trainer NPCs like Prof. Birch)
+// have their own separate flag that needs to be set to be enabled; see src/pokenav_match_call_data.c
+#define TRAINER_REGISTERED_FLAGS_START       0x15C
+#define FLAG_REGISTERED_ROSE                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_ROSE)
+#define FLAG_REGISTERED_ANDRES               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ANDRES)
+#define FLAG_REGISTERED_DUSTY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DUSTY)
+#define FLAG_REGISTERED_LOLA                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_LOLA)
+#define FLAG_REGISTERED_RICKY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_RICKY)
+#define FLAG_REGISTERED_LILA_AND_ROY         (TRAINER_REGISTERED_FLAGS_START + REMATCH_LILA_AND_ROY)
+#define FLAG_REGISTERED_CRISTIN              (TRAINER_REGISTERED_FLAGS_START + REMATCH_CRISTIN)
+#define FLAG_REGISTERED_BROOKE               (TRAINER_REGISTERED_FLAGS_START + REMATCH_BROOKE)
+#define FLAG_REGISTERED_WILTON               (TRAINER_REGISTERED_FLAGS_START + REMATCH_WILTON)
+#define FLAG_REGISTERED_VALERIE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_VALERIE)
+#define FLAG_REGISTERED_CINDY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_CINDY)
+#define FLAG_REGISTERED_THALIA               (TRAINER_REGISTERED_FLAGS_START + REMATCH_THALIA)
+#define FLAG_REGISTERED_JESSICA              (TRAINER_REGISTERED_FLAGS_START + REMATCH_JESSICA)
+#define FLAG_REGISTERED_WINSTON              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WINSTON)
+#define FLAG_REGISTERED_STEVE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_STEVE)
+#define FLAG_REGISTERED_TONY                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_TONY)
+#define FLAG_REGISTERED_NOB                  (TRAINER_REGISTERED_FLAGS_START + REMATCH_NOB)
+#define FLAG_REGISTERED_KOJI                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_KOJI)
+#define FLAG_REGISTERED_FERNANDO             (TRAINER_REGISTERED_FLAGS_START + REMATCH_FERNANDO)
+#define FLAG_REGISTERED_DALTON               (TRAINER_REGISTERED_FLAGS_START + REMATCH_DALTON)
+#define FLAG_REGISTERED_BERNIE               (TRAINER_REGISTERED_FLAGS_START + REMATCH_BERNIE)
+#define FLAG_REGISTERED_ETHAN                (TRAINER_REGISTERED_FLAGS_START + REMATCH_ETHAN)
+#define FLAG_REGISTERED_JOHN_AND_JAY         (TRAINER_REGISTERED_FLAGS_START + REMATCH_JOHN_AND_JAY)
+#define FLAG_REGISTERED_JEFFREY              (TRAINER_REGISTERED_FLAGS_START + REMATCH_JEFFREY)
+#define FLAG_REGISTERED_CAMERON              (TRAINER_REGISTERED_FLAGS_START + REMATCH_CAMERON)
+#define FLAG_REGISTERED_JACKI                (TRAINER_REGISTERED_FLAGS_START + REMATCH_JACKI)
+#define FLAG_REGISTERED_WALTER               (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALTER)
+#define FLAG_REGISTERED_KAREN                (TRAINER_REGISTERED_FLAGS_START + REMATCH_KAREN)
+#define FLAG_REGISTERED_JERRY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_JERRY)
+#define FLAG_REGISTERED_ANNA_AND_MEG         (TRAINER_REGISTERED_FLAGS_START + REMATCH_ANNA_AND_MEG)
+#define FLAG_REGISTERED_ISABEL               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ISABEL)
+#define FLAG_REGISTERED_MIGUEL               (TRAINER_REGISTERED_FLAGS_START + REMATCH_MIGUEL)
+#define FLAG_REGISTERED_TIMOTHY              (TRAINER_REGISTERED_FLAGS_START + REMATCH_TIMOTHY)
+#define FLAG_REGISTERED_SHELBY               (TRAINER_REGISTERED_FLAGS_START + REMATCH_SHELBY)
+#define FLAG_REGISTERED_CALVIN               (TRAINER_REGISTERED_FLAGS_START + REMATCH_CALVIN)
+#define FLAG_REGISTERED_ELLIOT               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ELLIOT)
+#define FLAG_REGISTERED_ISAIAH               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ISAIAH)
+#define FLAG_REGISTERED_MARIA                (TRAINER_REGISTERED_FLAGS_START + REMATCH_MARIA)
+#define FLAG_REGISTERED_ABIGAIL              (TRAINER_REGISTERED_FLAGS_START + REMATCH_ABIGAIL)
+#define FLAG_REGISTERED_DYLAN                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DYLAN)
+#define FLAG_REGISTERED_KATELYN              (TRAINER_REGISTERED_FLAGS_START + REMATCH_KATELYN)
+#define FLAG_REGISTERED_BENJAMIN             (TRAINER_REGISTERED_FLAGS_START + REMATCH_BENJAMIN)
+#define FLAG_REGISTERED_PABLO                (TRAINER_REGISTERED_FLAGS_START + REMATCH_PABLO)
+#define FLAG_REGISTERED_NICOLAS              (TRAINER_REGISTERED_FLAGS_START + REMATCH_NICOLAS)
+#define FLAG_REGISTERED_ROBERT               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ROBERT)
+#define FLAG_REGISTERED_LAO                  (TRAINER_REGISTERED_FLAGS_START + REMATCH_LAO)
+#define FLAG_REGISTERED_CYNDY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_CYNDY)
+#define FLAG_REGISTERED_MADELINE             (TRAINER_REGISTERED_FLAGS_START + REMATCH_MADELINE)
+#define FLAG_REGISTERED_JENNY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_JENNY)
+#define FLAG_REGISTERED_DIANA                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DIANA)
+#define FLAG_REGISTERED_AMY_AND_LIV          (TRAINER_REGISTERED_FLAGS_START + REMATCH_AMY_AND_LIV)
+#define FLAG_REGISTERED_ERNEST               (TRAINER_REGISTERED_FLAGS_START + REMATCH_ERNEST)
+#define FLAG_REGISTERED_CORY                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_CORY)
+#define FLAG_REGISTERED_EDWIN                (TRAINER_REGISTERED_FLAGS_START + REMATCH_EDWIN)
+#define FLAG_REGISTERED_LYDIA                (TRAINER_REGISTERED_FLAGS_START + REMATCH_LYDIA)
+#define FLAG_REGISTERED_ISAAC                (TRAINER_REGISTERED_FLAGS_START + REMATCH_ISAAC)
+#define FLAG_REGISTERED_GABRIELLE            (TRAINER_REGISTERED_FLAGS_START + REMATCH_GABRIELLE)
+#define FLAG_REGISTERED_CATHERINE            (TRAINER_REGISTERED_FLAGS_START + REMATCH_CATHERINE)
+#define FLAG_REGISTERED_JACKSON              (TRAINER_REGISTERED_FLAGS_START + REMATCH_JACKSON)
+#define FLAG_REGISTERED_HALEY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_HALEY)
+#define FLAG_REGISTERED_JAMES                (TRAINER_REGISTERED_FLAGS_START + REMATCH_JAMES)
+#define FLAG_REGISTERED_TRENT                (TRAINER_REGISTERED_FLAGS_START + REMATCH_TRENT)
+#define FLAG_REGISTERED_SAWYER               (TRAINER_REGISTERED_FLAGS_START + REMATCH_SAWYER)
+#define FLAG_REGISTERED_KIRA_AND_DAN         (TRAINER_REGISTERED_FLAGS_START + REMATCH_KIRA_AND_DAN)
+#define FLAG_REGISTERED_WALLY                (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLY_VR)
+#define FLAG_REGISTERED_ROXANNE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_ROXANNE)
+#define FLAG_REGISTERED_BRAWLY               (TRAINER_REGISTERED_FLAGS_START + REMATCH_BRAWLY)
+#define FLAG_REGISTERED_WATTSON              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WATTSON)
+#define FLAG_REGISTERED_FLANNERY             (TRAINER_REGISTERED_FLAGS_START + REMATCH_FLANNERY)
+#define FLAG_REGISTERED_NORMAN               (TRAINER_REGISTERED_FLAGS_START + REMATCH_NORMAN)
+#define FLAG_REGISTERED_WINONA               (TRAINER_REGISTERED_FLAGS_START + REMATCH_WINONA)
+#define FLAG_REGISTERED_TATE_AND_LIZA        (TRAINER_REGISTERED_FLAGS_START + REMATCH_TATE_AND_LIZA)
+#define FLAG_REGISTERED_JUAN                 (TRAINER_REGISTERED_FLAGS_START + REMATCH_JUAN)
+#define FLAG_REGISTERED_SIDNEY               (TRAINER_REGISTERED_FLAGS_START + REMATCH_SIDNEY)
+#define FLAG_REGISTERED_PHOEBE               (TRAINER_REGISTERED_FLAGS_START + REMATCH_PHOEBE)
+#define FLAG_REGISTERED_GLACIA               (TRAINER_REGISTERED_FLAGS_START + REMATCH_GLACIA)
+#define FLAG_REGISTERED_DRAKE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DRAKE)
+#define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
 
 #define FLAG_UNUSED_0x1AA                    0x1AA // Unused Flag
 #define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
@@ -568,7 +581,7 @@
 #define FLAG_HIDDEN_ITEM_LILYCOVE_CITY_HEART_SCALE           (FLAG_HIDDEN_ITEMS_START + 0x1B)
 #define FLAG_HIDDEN_ITEM_FALLARBOR_TOWN_NUGGET               (FLAG_HIDDEN_ITEMS_START + 0x1C)
 #define FLAG_HIDDEN_ITEM_MT_PYRE_EXTERIOR_ULTRA_BALL         (FLAG_HIDDEN_ITEMS_START + 0x1D)
-#define FLAG_HIDDEN_ITEM_ROUTE_113_TM32                      (FLAG_HIDDEN_ITEMS_START + 0x1E)
+#define FLAG_HIDDEN_ITEM_ROUTE_113_TM_DOUBLE_TEAM            (FLAG_HIDDEN_ITEMS_START + 0x1E)
 #define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_1_KEY             (FLAG_HIDDEN_ITEMS_START + 0x1F)
 #define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_2_KEY             (FLAG_HIDDEN_ITEMS_START + 0x20)
 #define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_4_KEY             (FLAG_HIDDEN_ITEMS_START + 0x21)
@@ -744,14 +757,6 @@
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0x2BC
 #define FLAG_HIDE_APPRENTICE                                        0x2BD
 #define FLAG_HIDE_POKEMON_CENTER_2F_MYSTERY_GIFT_MAN                0x2BE
-#define FLAG_HIDE_UNION_ROOM_PLAYER_1                               0x2BF
-#define FLAG_HIDE_UNION_ROOM_PLAYER_2                               0x2C0
-#define FLAG_HIDE_UNION_ROOM_PLAYER_3                               0x2C1
-#define FLAG_HIDE_UNION_ROOM_PLAYER_4                               0x2C2
-#define FLAG_HIDE_UNION_ROOM_PLAYER_5                               0x2C3
-#define FLAG_HIDE_UNION_ROOM_PLAYER_6                               0x2C4
-#define FLAG_HIDE_UNION_ROOM_PLAYER_7                               0x2C5
-#define FLAG_HIDE_UNION_ROOM_PLAYER_8                               0x2C6
 #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_1               0x2C7
 #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_2               0x2C8
 #define FLAG_HIDE_BATTLE_TOWER_MULTI_BATTLE_PARTNER_3               0x2C9
@@ -842,7 +847,7 @@
 #define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_1                          0x31C
 #define FLAG_HIDE_ROUTE_118_GABBY_AND_TY_1                          0x31D
 #define FLAG_HIDE_ROUTE_120_GABBY_AND_TY_1                          0x31E
-#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_3                          0x31F
+#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2                          0x31F
 #define FLAG_HIDE_LUGIA                                             0x320
 #define FLAG_HIDE_HO_OH                                             0x321
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER                    0x322
@@ -914,7 +919,7 @@
 #define FLAG_HIDE_LITTLEROOT_TOWN_FAT_MAN                           0x364
 #define FLAG_HIDE_SLATEPORT_CITY_STERNS_SHIPYARD_MR_BRINEY          0x365
 #define FLAG_HIDE_LANETTES_HOUSE_LANETTE                            0x366
-#define FLAG_HIDE_FALLORBOR_POKEMON_CENTER_LANETTE                  0x367
+#define FLAG_HIDE_FALLARBOR_POKEMON_CENTER_LANETTE                  0x367
 #define FLAG_HIDE_TRICK_HOUSE_ENTRANCE_MAN                          0x368
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_BLEND_MASTER_REPLACEMENT    0x369
 #define FLAG_HIDE_DESERT_UNDERPASS_FOSSIL                           0x36A
@@ -946,7 +951,7 @@
 #define FLAG_HIDE_ROUTE_110_TEAM_AQUA                               0x384
 #define FLAG_HIDE_ROUTE_118_GABBY_AND_TY_2                          0x385
 #define FLAG_HIDE_ROUTE_120_GABBY_AND_TY_2                          0x386
-#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2                          0x387
+#define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_3                          0x387
 #define FLAG_HIDE_ROUTE_118_GABBY_AND_TY_3                          0x388
 #define FLAG_HIDE_SLATEPORT_CITY_HARBOR_PATRONS                     0x389
 #define FLAG_HIDE_ROUTE_104_WHITE_HERB_FLORIST                      0x38A
@@ -1053,7 +1058,7 @@
 #define FLAG_ITEM_ROUTE_109_PP_UP                                   0x3ED // Big root in underwatermarine (IN USE)
 #define FLAG_ITEM_ROUTE_110_RARE_CANDY                              0x3EE
 #define FLAG_ITEM_ROUTE_110_DIRE_HIT                                0x3EF
-#define FLAG_ITEM_ROUTE_111_TM37                                    0x3F0
+#define FLAG_ITEM_ROUTE_111_TM_SANDSTORM                            0x3F0
 #define FLAG_ITEM_ROUTE_111_STARDUST                                0x3F1
 #define FLAG_ITEM_ROUTE_111_HP_UP                                   0x3F2
 #define FLAG_ITEM_ROUTE_112_NUGGET                                  0x3F3
@@ -1062,7 +1067,7 @@
 #define FLAG_ITEM_ROUTE_114_RARE_CANDY                              0x3F6
 #define FLAG_ITEM_ROUTE_114_PROTEIN                                 0x3F7
 #define FLAG_ITEM_ROUTE_115_SUPER_POTION                            0x3F8
-#define FLAG_ITEM_ROUTE_115_TM01                                    0x3F9
+#define FLAG_ITEM_ROUTE_115_TM_FOCUS_PUNCH                          0x3F9
 #define FLAG_ITEM_ROUTE_115_IRON                                    0x3FA
 #define FLAG_ITEM_ROUTE_116_ETHER                                   0x3FB
 #define FLAG_ITEM_ROUTE_116_REPEL                                   0x3FC
@@ -1089,7 +1094,7 @@
 #define FLAG_ITEM_RUSTBORO_CITY_X_DEFEND                            0x411
 #define FLAG_ITEM_LILYCOVE_CITY_MAX_REPEL                           0x412
 #define FLAG_ITEM_MOSSDEEP_CITY_NET_BALL                            0x413
-#define FLAG_ITEM_METEOR_FALLS_1F_1R_TM23                           0x414
+#define FLAG_ITEM_METEOR_FALLS_1F_1R_TM_IRON_TAIL                   0x414
 #define FLAG_ITEM_METEOR_FALLS_1F_1R_FULL_HEAL                      0x415
 #define FLAG_ITEM_METEOR_FALLS_1F_1R_MOON_STONE                     0x416
 #define FLAG_ITEM_METEOR_FALLS_1F_1R_PP_UP                          0x417
@@ -1119,35 +1124,35 @@
 #define FLAG_ITEM_AQUA_HIDEOUT_B1F_MAX_ELIXIR                       0x42F
 #define FLAG_ITEM_AQUA_HIDEOUT_B2F_NEST_BALL                        0x430
 #define FLAG_ITEM_MT_PYRE_EXTERIOR_MAX_POTION                       0x431
-#define FLAG_ITEM_MT_PYRE_EXTERIOR_TM48                             0x432
+#define FLAG_ITEM_MT_PYRE_EXTERIOR_TM_SKILL_SWAP                    0x432
 #define FLAG_ITEM_NEW_MAUVILLE_ULTRA_BALL                           0x433
 #define FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE                          0x434
 #define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_6_LUXURY_BALL    0x435
 #define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER        0x436
-#define FLAG_ITEM_SCORCHED_SLAB_TM11                                0x437
-#define FLAG_ITEM_METEOR_FALLS_B1F_2R_TM02                          0x438
+#define FLAG_ITEM_SCORCHED_SLAB_TM_SUNNY_DAY                        0x437
+#define FLAG_ITEM_METEOR_FALLS_B1F_2R_TM_DRAGON_CLAW                0x438
 #define FLAG_ITEM_SHOAL_CAVE_ENTRANCE_BIG_PEARL                     0x439
 #define FLAG_ITEM_SHOAL_CAVE_INNER_ROOM_RARE_CANDY                  0x43A
 #define FLAG_ITEM_SHOAL_CAVE_STAIRS_ROOM_ICE_HEAL                   0x43B
 #define FLAG_ITEM_VICTORY_ROAD_1F_MAX_ELIXIR                        0x43C
 #define FLAG_ITEM_VICTORY_ROAD_1F_PP_UP                             0x43D
-#define FLAG_ITEM_VICTORY_ROAD_B1F_TM29                             0x43E
+#define FLAG_ITEM_VICTORY_ROAD_B1F_TM_PSYCHIC                       0x43E
 #define FLAG_ITEM_VICTORY_ROAD_B1F_FULL_RESTORE                     0x43F
 #define FLAG_ITEM_VICTORY_ROAD_B2F_FULL_HEAL                        0x440
-#define FLAG_ITEM_MT_PYRE_6F_TM30                                   0x441
-#define FLAG_ITEM_SEAFLOOR_CAVERN_ROOM_9_TM26                       0x442
-#define FLAG_ITEM_FIERY_PATH_TM06                                   0x443
+#define FLAG_ITEM_MT_PYRE_6F_TM_SHADOW_BALL                         0x441
+#define FLAG_ITEM_SEAFLOOR_CAVERN_ROOM_9_TM_EARTHQUAKE              0x442
+#define FLAG_ITEM_FIERY_PATH_TM_TOXIC                               0x443
 #define FLAG_ITEM_ROUTE_124_RED_SHARD                               0x444
 #define FLAG_ITEM_ROUTE_124_BLUE_SHARD                              0x445
-#define FLAG_ITEM_SAFARI_ZONE_NORTH_WEST_TM22                       0x446
+#define FLAG_ITEM_SAFARI_ZONE_NORTH_WEST_TM_SOLAR_BEAM              0x446
 #define FLAG_ITEM_ABANDONED_SHIP_ROOMS_1F_HARBOR_MAIL               0x447
 #define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_ESCAPE_ROPE              0x448
 #define FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_B1F_DIVE_BALL              0x449
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_TM13                     0x44A
+#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_TM_ICE_BEAM              0x44A
 #define FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_1F_REVIVE                  0x44B
 #define FLAG_ITEM_ABANDONED_SHIP_CAPTAINS_OFFICE_STORAGE_KEY        0x44C
 #define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_3_WATER_STONE    0x44D
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_1_TM18           0x44E
+#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_1_TM_RAIN_DANCE  0x44E
 #define FLAG_ITEM_ROUTE_121_CARBOS                                  0x44F
 #define FLAG_ITEM_ROUTE_123_ULTRA_BALL                              0x450
 #define FLAG_ITEM_ROUTE_126_GREEN_SHARD                             0x451
@@ -1157,7 +1162,7 @@
 #define FLAG_ITEM_ROUTE_123_ELIXIR                                  0x455
 #define FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE                        0x456
 #define FLAG_ITEM_FIERY_PATH_FIRE_STONE                             0x457
-#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM07                          0x458
+#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL                       0x458
 #define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE                0x459
 #define FLAG_ITEM_ROUTE_103_GUARD_SPEC                              0x45A
 #define FLAG_ITEM_ROUTE_104_X_ACCURACY                              0x45B
@@ -1351,15 +1356,15 @@
 #define FLAG_UNLOCKED_TRENDY_SAYINGS                 (SYSTEM_FLAGS + 0x6)
 
 // Badges
-#define FLAG_BADGE01_GET                             (SYSTEM_FLAGS + 0x7)
-#define FLAG_BADGE02_GET                             (SYSTEM_FLAGS + 0x8)
-#define FLAG_BADGE03_GET                             (SYSTEM_FLAGS + 0x9)
-#define FLAG_BADGE04_GET                             (SYSTEM_FLAGS + 0xA)
-#define FLAG_BADGE05_GET                             (SYSTEM_FLAGS + 0xB)
-#define FLAG_BADGE06_GET                             (SYSTEM_FLAGS + 0xC)
-#define FLAG_BADGE07_GET                             (SYSTEM_FLAGS + 0xD)
-#define FLAG_BADGE08_GET                             (SYSTEM_FLAGS + 0xE)
-#define NUM_BADGES                                   (1 + FLAG_BADGE08_GET - FLAG_BADGE01_GET)
+#define FLAG_BADGE01_GET                      (SYSTEM_FLAGS + 0x7)
+#define FLAG_BADGE02_GET                      (SYSTEM_FLAGS + 0x8)
+#define FLAG_BADGE03_GET                      (SYSTEM_FLAGS + 0x9)
+#define FLAG_BADGE04_GET                      (SYSTEM_FLAGS + 0xA)
+#define FLAG_BADGE05_GET                      (SYSTEM_FLAGS + 0xB)
+#define FLAG_BADGE06_GET                      (SYSTEM_FLAGS + 0xC)
+#define FLAG_BADGE07_GET                      (SYSTEM_FLAGS + 0xD)
+#define FLAG_BADGE08_GET                      (SYSTEM_FLAGS + 0xE)
+#define NUM_BADGES                            (1 + FLAG_BADGE08_GET - FLAG_BADGE01_GET)
 
 // Towns and Cities
 #define FLAG_VISITED_LITTLEROOT_TOWN                (SYSTEM_FLAGS + 0xF)
@@ -1392,6 +1397,7 @@
 
 #define FLAG_SYS_USE_FLASH                          (SYSTEM_FLAGS + 0x28)
 #define FLAG_SYS_USE_STRENGTH                       (SYSTEM_FLAGS + 0x29)
+// Sets abnormal weather on maps that check for it
 #define FLAG_SYS_WEATHER_CTRL                       (SYSTEM_FLAGS + 0x2A)
 #define FLAG_SYS_CYCLING_ROAD                       (SYSTEM_FLAGS + 0x2B)
 #define FLAG_SYS_SAFARI_MODE                        (SYSTEM_FLAGS + 0x2C)
@@ -1631,6 +1637,7 @@
 #define FLAG_UNUSED_0x95E                           (DAILY_FLAGS_START + 0x3E) // Unused Flag
 #define FLAG_UNUSED_0x95F                           (DAILY_FLAGS_START + 0x3F) // Unused Flag
 #define DAILY_FLAGS_END                             (FLAG_UNUSED_0x95F + (7 - FLAG_UNUSED_0x95F % 8))
+#define NUM_DAILY_FLAGS                             (DAILY_FLAGS_END - DAILY_FLAGS_START + 1)
 
 #define FLAGS_COUNT (DAILY_FLAGS_END + 1)
 
@@ -1641,7 +1648,805 @@
 #define FLAG_ENABLE_MULTI_CORRIDOR_DOOR         (SPECIAL_FLAGS_START + 0x2)
 #define FLAG_SPECIAL_FLAG_UNUSED_0x4003         (SPECIAL_FLAGS_START + 0x3) // Unused Flag
 #define FLAG_STORING_ITEMS_IN_PYRAMID_BAG       (SPECIAL_FLAGS_START + 0x4)
+#define FLAG_SAFE_FOLLOWER_MOVEMENT             (SPECIAL_FLAGS_START + 0x5) // When set, applymovement does not put the follower inside a pokeball
+                                                                            // Also, scripted movements on the player will move follower(s), too
 // FLAG_SPECIAL_FLAG_0x4005 - 0x407F also exist and are unused
 #define SPECIAL_FLAGS_END                       (SPECIAL_FLAGS_START + 0x7F)
+#define NUM_SPECIAL_FLAGS                       (SPECIAL_FLAGS_END - SPECIAL_FLAGS_START + 1)
+
+// Temp flag aliases
+#define FLAG_TEMP_SKIP_GABBY_INTERVIEW          FLAG_TEMP_1
+#define FLAG_TEMP_REGICE_PUZZLE_STARTED         FLAG_TEMP_2
+#define FLAG_TEMP_REGICE_PUZZLE_FAILED          FLAG_TEMP_3
+#define FLAG_TEMP_HIDE_FOLLOWER                 FLAG_TEMP_E
+#define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
+
+// FRLG flags
+
+#define FLAG_HIDE_BULBASAUR_BALL                           0
+#define FLAG_HIDE_SQUIRTLE_BALL                            0
+#define FLAG_HIDE_CHARMANDER_BALL                          0
+#define FLAG_HIDE_OAK_IN_HIS_LAB                           0
+#define FLAG_HIDE_OAK_IN_PALLET_TOWN                       0
+#define FLAG_HIDE_RIVAL_IN_LAB                             0
+#define FLAG_HIDE_PEWTER_CITY_GYM_GUIDE                    0
+#define FLAG_HIDE_DOME_FOSSIL                              0
+#define FLAG_HIDE_HELIX_FOSSIL                             0
+#define FLAG_HIDE_NUGGET_BRIDGE_ROCKET                     0
+#define FLAG_HIDE_BILL_CLEFAIRY                            0
+#define FLAG_HIDE_BILL_HUMAN_SEA_COTTAGE                   0
+#define FLAG_HIDE_TOWER_FUJI                               0
+#define FLAG_HIDE_POKEHOUSE_FUJI                           0
+#define FLAG_HIDE_LIFT_KEY                                 0
+#define FLAG_HIDE_SILPH_SCOPE                              0
+#define FLAG_HIDE_HIDEOUT_GIOVANNI                         0
+#define FLAG_HIDE_TOWN_MAP                                 0
+#define FLAG_HIDE_POKEDEX                                  0
+#define FLAG_HIDE_CERULEAN_ROCKET                          0
+#define FLAG_HIDE_CERULEAN_RIVAL                           0
+#define FLAG_HIDE_SS_ANNE_RIVAL                            0
+#define FLAG_HIDE_SAFFRON_ROCKETS                          0
+#define FLAG_HIDE_SAFFRON_CIVILIANS                        0
+#define FLAG_HIDE_SEAFOAM_1F_BOULDER_1                     0
+#define FLAG_HIDE_SEAFOAM_1F_BOULDER_2                     0
+#define FLAG_HIDE_SEAFOAM_B1F_BOULDER_1                    0
+#define FLAG_HIDE_SEAFOAM_B1F_BOULDER_2                    0
+#define FLAG_HIDE_SEAFOAM_B2F_BOULDER_1                    0
+#define FLAG_HIDE_SEAFOAM_B2F_BOULDER_2                    0
+#define FLAG_HIDE_SEAFOAM_B3F_BOULDER_1                    0
+#define FLAG_HIDE_SEAFOAM_B3F_BOULDER_2                    0
+#define FLAG_HIDE_SEAFOAM_B3F_BOULDER_3                    0
+#define FLAG_HIDE_SEAFOAM_B3F_BOULDER_4                    0
+#define FLAG_HIDE_SEAFOAM_B3F_BOULDER_5                    0
+#define FLAG_HIDE_SEAFOAM_B3F_BOULDER_6                    0
+#define FLAG_HIDE_SEAFOAM_B4F_BOULDER_1                    0
+#define FLAG_HIDE_SEAFOAM_B4F_BOULDER_2                    0
+#define FLAG_HIDE_SILPH_RIVAL                              0
+#define FLAG_HIDE_ROUTE_22_RIVAL                           0
+#define FLAG_HIDE_PEWTER_MUSEUM_GUIDE                      0
+#define FLAG_HIDE_TOWER_RIVAL                              0
+#define FLAG_HIDE_MOLTRES                                  0
+#define FLAG_HIDE_SILPH_ROCKETS                            0
+#define FLAG_HIDE_ROUTE_12_SNORLAX                         0
+#define FLAG_HIDE_VIRIDIAN_GIOVANNI                        0
+#define FLAG_HIDE_OLD_AMBER                                0
+#define FLAG_HIDE_EEVEE_BALL                               0
+#define FLAG_HIDE_VICTORY_ROAD_2F_BOULDER                  0
+#define FLAG_HIDE_VICTORY_ROAD_3F_BOULDER                  0
+#define FLAG_HIDE_OAK_IN_CHAMP_ROOM                        0
+#define FLAG_HIDE_GAME_CORNER_ROCKET                       0
+#define FLAG_HIDE_CERULEAN_CAVE_GUARD                      0
+#define FLAG_HIDE_ZAPDOS                                   0
+#define FLAG_HIDE_TOWER_ROCKET_1                           0
+#define FLAG_HIDE_CELADON_ROCKETS                          0
+#define FLAG_HIDE_DOJO_HITMONLEE_BALL                      0
+#define FLAG_HIDE_DOJO_HITMONCHAN_BALL                     0
+#define FLAG_HIDE_CINNABAR_BILL                            0
+#define FLAG_HIDE_UNION_ROOM_PLAYER_1                      0
+#define FLAG_HIDE_UNION_ROOM_PLAYER_2                      0
+#define FLAG_HIDE_UNION_ROOM_PLAYER_3                      0
+#define FLAG_HIDE_UNION_ROOM_PLAYER_4                      0
+#define FLAG_HIDE_UNION_ROOM_PLAYER_5                      0
+#define FLAG_HIDE_UNION_ROOM_PLAYER_6                      0
+#define FLAG_HIDE_UNION_ROOM_PLAYER_7                      0
+#define FLAG_HIDE_UNION_ROOM_PLAYER_8                      0
+#define FLAG_HIDE_CINNABAR_SEAGALLOP                       0
+#define FLAG_HIDE_SAFFRON_FAN_CLUB_BLACKBELT               0
+#define FLAG_HIDE_SAFFRON_FAN_CLUB_ROCKER                  0
+#define FLAG_HIDE_SAFFRON_FAN_CLUB_WOMAN                   0
+#define FLAG_HIDE_SAFFRON_FAN_CLUB_BEAUTY                  0
+#define FLAG_HIDE_MG_DELIVERYMEN                           0
+#define FLAG_HIDE_ONE_ISLAND_BILL                          0
+#define FLAG_HIDE_ONE_ISLAND_POKECENTER_BILL               0
+#define FLAG_HIDE_ONE_ISLAND_POKECENTER_CELIO              0
+#define FLAG_HIDE_TWO_ISLAND_GAME_CORNER_BIKER             0
+#define FLAG_HIDE_TWO_ISLAND_GAME_CORNER_LOSTELLE          0
+#define FLAG_HIDE_LOSTELLE_IN_HER_HOME                     0
+#define FLAG_0x077                                         0
+#define FLAG_0x078                                         0
+#define FLAG_HIDE_THREE_ISLAND_BIKERS                      0
+#define FLAG_HIDE_LOSTELLE_IN_BERRY_FOREST                 0
+#define FLAG_HIDE_TWO_ISLAND_WOMAN                         0
+#define FLAG_HIDE_TWO_ISLAND_BEAUTY                        0
+#define FLAG_HIDE_TWO_ISLAND_SUPER_NERD                    0
+#define FLAG_HIDE_THREE_ISLAND_ANTIBIKERS                  0
+#define FLAG_0x07F                                         0
+#define FLAG_HIDE_ROUTE_16_SNORLAX                         0
+#define FLAG_HIDE_MEWTWO                                   0
+#define FLAG_HIDE_ARTICUNO                                 0
+#define FLAG_HIDE_TOWER_ROCKET_2                           0
+#define FLAG_HIDE_TOWER_ROCKET_3                           0
+#define FLAG_HIDE_POWER_PLANT_ELECTRODE_1                  0
+#define FLAG_HIDE_POWER_PLANT_ELECTRODE_2                  0
+#define FLAG_HIDE_SS_ANNE                                  0
+#define FLAG_HIDE_FIVE_ISLAND_ROCKETS                      0
+#define FLAG_HIDE_MT_EMBER_EXTERIOR_ROCKETS                0
+#define FLAG_HIDE_RUBY                                     0
+#define FLAG_HIDE_ICEFALL_CAVE_LORELEI                     0
+#define FLAG_HIDE_LORELEI_IN_HER_HOUSE                     0
+#define FLAG_HIDE_ICEFALL_CAVE_ROCKETS                     0
+#define FLAG_HIDE_RUIN_VALLEY_SCIENTIST                    0
+#define FLAG_HIDE_SAPPHIRE                                 0
+#define FLAG_HIDE_DOTTED_HOLE_SCIENTIST                    0
+#define FLAG_HIDE_THREE_ISLAND_LONE_BIKER                  0
+#define FLAG_HIDE_PEWTER_CITY_RUNNING_SHOES_GUY            0
+#define FLAG_HIDE_LOST_CAVE_SELPHY                         0
+#define FLAG_HIDE_RESORT_GORGEOUS_SELPHY                   0
+#define FLAG_HIDE_RESORT_GORGEOUS_INSIDE_SELPHY            0
+#define FLAG_HIDE_SELPHYS_BUTLER                           0
+#define FLAG_HIDE_FOUR_ISLAND_RIVAL                        0
+#define FLAG_HIDE_SIX_ISLAND_POKECENTER_RIVAL              0
+#define FLAG_HIDE_BIRTH_ISLAND_METEORITE                   0
+#define FLAG_HIDE_POSTGAME_GOSSIPERS                       0
+#define FLAG_HIDE_FAME_CHECKER_ERIKA_JOURNALS              0
+#define FLAG_HIDE_FAME_CHECKER_KOGA_JOURNAL                0
+#define FLAG_HIDE_FAME_CHECKER_LT_SURGE_JOURNAL            0
+#define FLAG_HIDE_VERMILION_CITY_OAKS_AIDE                 0
+#define FLAG_HIDE_CINNABAR_POKECENTER_BILL                 0
+#define FLAG_HIDE_CREDITS_RIVAL                            0
+#define FLAG_HIDE_CREDITS_OAK                              0
+#define FLAG_HIDE_LORELEI_HOUSE_MEOWTH_DOLL                0
+#define FLAG_HIDE_LORELEI_HOUSE_CHANSEY_DOLL               0
+#define FLAG_HIDE_LORELEIS_HOUSE_NIDORAN_F_DOLL            0
+#define FLAG_HIDE_LORELEI_HOUSE_JIGGLYPUFF_DOLL            0
+#define FLAG_HIDE_LORELEIS_HOUSE_NIDORAN_M_DOLL            0
+#define FLAG_HIDE_LORELEIS_HOUSE_FEAROW_DOLL               0
+#define FLAG_HIDE_LORELEIS_HOUSE_PIDGEOT_DOLL              0
+#define FLAG_HIDE_LORELEIS_HOUSE_LAPRAS_DOLL               0
+#define FLAG_HIDE_MISC_KANTO_ROCKETS                       0
+#define FLAG_HIDE_SAFFRON_CITY_POKECENTER_SABRINA_JOURNALS 0
+
+#define FLAG_HIDE_ROUTE2_ETHER                                  0
+#define FLAG_HIDE_ROUTE2_PARALYZE_HEAL                          0
+#define FLAG_HIDE_VIRIDIAN_FOREST_POKE_BALL                     0
+#define FLAG_HIDE_VIRIDIAN_FOREST_ANTIDOTE                      0
+#define FLAG_HIDE_VIRIDIAN_FOREST_POTION                        0
+#define FLAG_HIDE_MT_MOON_1F_PARALYZE_HEAL                      0
+#define FLAG_HIDE_MT_MOON_1F_TM09                               0
+#define FLAG_HIDE_MT_MOON_1F_POTION                             0
+#define FLAG_HIDE_MT_MOON_1F_RARE_CANDY                         0
+#define FLAG_HIDE_MT_MOON_1F_ESCAPE_ROPE                        0
+#define FLAG_HIDE_MT_MOON_1F_MOON_STONE                         0
+#define FLAG_HIDE_MT_MOON_B2F_STAR_PIECE                        0
+#define FLAG_HIDE_MT_MOON_B2F_TM46                              0
+#define FLAG_HIDE_ROUTE4_TM05                                   0
+#define FLAG_HIDE_ROUTE24_TM45                                  0
+#define FLAG_HIDE_ROUTE25_TM43                                  0
+#define FLAG_HIDE_SSANNE_1F_ROOM2_TM31                          0
+#define FLAG_HIDE_SSANNE_2F_ROOM2_STARDUST                      0
+#define FLAG_HIDE_SSANNE_2F_ROOM4_X_ATTACK                      0
+#define FLAG_HIDE_SSANNE_B1F_ROOM2_TM44                         0
+#define FLAG_HIDE_SSANNE_B1F_ROOM3_ETHER                        0
+#define FLAG_HIDE_SSANNE_B1F_ROOM5_SUPER_POTION                 0
+#define FLAG_HIDE_SSANNE_KITCHEN_GREAT_BALL                     0
+#define FLAG_HIDE_ROUTE9_TM40                                   0
+#define FLAG_HIDE_ROCKET_HIDEOUT_B1F_ESCAPE_ROPE                0
+#define FLAG_HIDE_ROCKET_HIDEOUT_B1F_HYPER_POTION               0
+#define FLAG_HIDE_ROCKET_HIDEOUT_B2F_X_SPEED                    0
+#define FLAG_HIDE_ROCKET_HIDEOUT_B2F_MOON_STONE                 0
+#define FLAG_HIDE_ROCKET_HIDEOUT_B2F_TM12                       0
+#define FLAG_HIDE_ROCKET_HIDEOUT_B2F_SUPER_POTION               0
+#define FLAG_HIDE_ROCKET_HIDEOUT_B3F_RARE_CANDY                 0
+#define FLAG_HIDE_ROCKET_HIDEOUT_B3F_TM21                       0
+#define FLAG_HIDE_ROCKET_HIDEOUT_B4F_TM49                       0
+#define FLAG_HIDE_ROCKET_HIDEOUT_B4F_MAX_ETHER                  0
+#define FLAG_HIDE_ROCKET_HIDEOUT_B4F_CALCIUM                    0
+#define FLAG_HIDE_POKEMON_TOWER_3F_ESCAPE_ROPE                  0
+#define FLAG_HIDE_POKEMON_TOWER_4F_ELIXIR                       0
+#define FLAG_HIDE_POKEMON_TOWER_4F_AWAKENING                    0
+#define FLAG_HIDE_POKEMON_TOWER_4F_GREAT_BALL                   0
+#define FLAG_HIDE_POKEMON_TOWER_5F_NUGGET                       0
+#define FLAG_HIDE_POKEMON_TOWER_6F_RARE_CANDY                   0
+#define FLAG_HIDE_POKEMON_TOWER_6F_X_ACCURACY                   0
+#define FLAG_HIDE_ROUTE12_TM48                                  0
+#define FLAG_HIDE_ROUTE12_IRON                                  0
+#define FLAG_HIDE_ROUTE15_TM18                                  0
+#define FLAG_HIDE_SAFARI_ZONE_CENTER_NUGGET                     0
+#define FLAG_HIDE_SAFARI_ZONE_EAST_MAX_POTION                   0
+#define FLAG_HIDE_SAFARI_ZONE_EAST_FULL_RESTORE                 0
+#define FLAG_HIDE_SAFARI_ZONE_EAST_TM11                         0
+#define FLAG_HIDE_SAFARI_ZONE_EAST_LEAF_STONE                   0
+#define FLAG_HIDE_SAFARI_ZONE_NORTH_PROTEIN                     0
+#define FLAG_HIDE_SAFARI_ZONE_NORTH_TM47                        0
+#define FLAG_HIDE_SAFARI_ZONE_WEST_TM32                         0
+#define FLAG_HIDE_SAFARI_ZONE_WEST_GOLD_TEETH                   0
+#define FLAG_HIDE_SAFARI_ZONE_WEST_MAX_POTION                   0
+#define FLAG_HIDE_SAFARI_ZONE_WEST_MAX_REVIVE                   0
+#define FLAG_HIDE_SILPH_CO_3F_HYPER_POTION                      0
+#define FLAG_HIDE_SILPH_CO_4F_MAX_REVIVE                        0
+#define FLAG_HIDE_SILPH_CO_4F_ESCAPE_ROPE                       0
+#define FLAG_HIDE_SILPH_CO_4F_FULL_HEAL                         0
+#define FLAG_HIDE_SILPH_CO_5F_PROTEIN                           0
+#define FLAG_HIDE_SILPH_CO_5F_TM01                              0
+#define FLAG_HIDE_SILPH_CO_5F_CARD_KEY                          0
+#define FLAG_HIDE_SILPH_CO_6F_HP_UP                             0
+#define FLAG_HIDE_SILPH_CO_6F_X_SPECIAL                         0
+#define FLAG_HIDE_SILPH_CO_7F_CALCIUM                           0
+#define FLAG_HIDE_SILPH_CO_7F_TM08                              0
+#define FLAG_HIDE_SILPH_CO_10F_CARBOS                           0
+#define FLAG_HIDE_SILPH_CO_10F_ULTRA_BALL                       0
+#define FLAG_HIDE_SILPH_CO_10F_RARE_CANDY                       0
+#define FLAG_HIDE_POWER_PLANT_MAX_POTION                        0
+#define FLAG_HIDE_POWER_PLANT_TM17                              0
+#define FLAG_HIDE_POWER_PLANT_TM25                              0
+#define FLAG_HIDE_POWER_PLANT_THUNDER_STONE                     0
+#define FLAG_HIDE_POWER_PLANT_ELIXIR                            0
+#define FLAG_HIDE_POKEMON_MANSION_1F_CARBOS                     0
+#define FLAG_HIDE_POKEMON_MANSION_1F_ESCAPE_ROPE                0
+#define FLAG_HIDE_POKEMON_MANSION_2F_CALCIUM                    0
+#define FLAG_HIDE_POKEMON_MANSION_3F_MAX_POTION                 0
+#define FLAG_HIDE_POKEMON_MANSION_3F_IRON                       0
+#define FLAG_HIDE_POKEMON_MANSION_B1F_TM14                      0
+#define FLAG_HIDE_POKEMON_MANSION_B1F_FULL_RESTORE              0
+#define FLAG_0x1A6                                              0
+#define FLAG_HIDE_POKEMON_MANSION_B1F_TM22                      0
+#define FLAG_HIDE_POKEMON_MANSION_B1F_SECRET_KEY                0
+#define FLAG_HIDE_VICTORY_ROAD_1F_RARE_CANDY                    0
+#define FLAG_HIDE_VICTORY_ROAD_1F_TM02                          0
+#define FLAG_HIDE_VICTORY_ROAD_2F_GUARD_SPEC                    0
+#define FLAG_HIDE_VICTORY_ROAD_2F_TM07                          0
+#define FLAG_HIDE_VICTORY_ROAD_2F_FULL_HEAL                     0
+#define FLAG_HIDE_VICTORY_ROAD_2F_TM37                          0
+#define FLAG_HIDE_VICTORY_ROAD_3F_MAX_REVIVE                    0
+#define FLAG_HIDE_VICTORY_ROAD_3F_TM50                          0
+#define FLAG_HIDE_CERULEAN_CAVE_1F_MAX_ELIXIR                   0
+#define FLAG_HIDE_CERULEAN_CAVE_1F_NUGGET                       0
+#define FLAG_HIDE_CERULEAN_CAVE_1F_FULL_RESTORE                 0
+#define FLAG_HIDE_CERULEAN_CAVE_2F_FULL_RESTORE                 0
+#define FLAG_HIDE_CERULEAN_CAVE_2F_PP_UP                        0
+#define FLAG_HIDE_CERULEAN_CAVE_2F_ULTRA_BALL                   0
+#define FLAG_HIDE_CERULEAN_CAVE_B1F_MAX_REVIVE                  0
+#define FLAG_HIDE_CERULEAN_CAVE_B1F_ULTRA_BALL                  0
+#define FLAG_HIDE_FUCHSIA_CITY_WARDENS_HOUSE_RARE_CANDY         0
+#define FLAG_HIDE_TWO_ISLAND_REVIVE                             0
+#define FLAG_HIDE_THREE_ISLAND_ZINC                             0
+#define FLAG_0x1BC                                              0
+#define FLAG_0x1BD                                              0
+#define FLAG_HIDE_VIRIDIAN_FOREST_POTION_2                      0
+#define FLAG_HIDE_MT_MOON_B2F_REVIVE                            0
+#define FLAG_HIDE_MT_MOON_B2F_ANTIDOTE                          0
+#define FLAG_HIDE_ROUTE11_X_DEFEND                              0
+#define FLAG_HIDE_ROUTE9_BURN_HEAL                              0
+#define FLAG_HIDE_ROCK_TUNNEL_1F_REPEL                          0
+#define FLAG_HIDE_ROCK_TUNNEL_1F_PEARL                          0
+#define FLAG_HIDE_ROCK_TUNNEL_1F_ESCAPE_ROPE                    0
+#define FLAG_HIDE_ROCK_TUNNEL_B1F_REVIVE                        0
+#define FLAG_HIDE_ROCK_TUNNEL_B1F_MAX_ETHER                     0
+#define FLAG_HIDE_SILPH_CO_8F_IRON                              0
+#define FLAG_HIDE_SILPH_CO_11F_ZINC                             0
+#define FLAG_HIDE_POKEMON_MANSION_1F_PROTEIN                    0
+#define FLAG_HIDE_POKEMON_MANSION_2F_ZINC                       0
+#define FLAG_HIDE_POKEMON_MANSION_2F_HP_UP                      0
+#define FLAG_HIDE_VIRIDIAN_CITY_POTION                          0
+#define FLAG_HIDE_ROUTE11_GREAT_BALL                            0
+#define FLAG_HIDE_ROUTE11_AWAKENING                             0
+#define FLAG_HIDE_POKEMON_TOWER_5F_CLEANSE_TAG                  0
+#define FLAG_HIDE_CELADON_CITY_ETHER                            0
+#define FLAG_HIDE_ROCKET_HIDEOUT_B3F_BLACK_GLASSES              0
+#define FLAG_HIDE_SAFARI_ZONE_NORTH_QUICK_CLAW                  0
+#define FLAG_HIDE_SEAFOAM_ISLANDS_1F_ICE_HEAL                   0
+#define FLAG_HIDE_SEAFOAM_ISLANDS_B1F_WATER_STONE               0
+#define FLAG_HIDE_SEAFOAM_ISLANDS_B1F_REVIVE                    0
+#define FLAG_HIDE_SEAFOAM_ISLANDS_B2F_BIG_PEARL                 0
+#define FLAG_HIDE_SEAFOAM_ISLANDS_B4F_ULTRA_BALL                0
+#define FLAG_HIDE_FOUR_ISLAND_STAR_PIECE                        0
+#define FLAG_HIDE_FOUR_ISLAND_STARDUST                          0
+#define FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_ETHER                  0
+#define FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_MAX_REPEL              0
+#define FLAG_HIDE_ONE_ISLAND_KINDLE_ROAD_CARBOS                 0
+#define FLAG_HIDE_FIVE_ISLAND_MEADOW_MAX_POTION                 0
+#define FLAG_HIDE_FIVE_ISLAND_MEADOW_PP_UP                      0
+#define FLAG_HIDE_FIVE_ISLAND_MEMORIAL_PILLAR_METAL_COAT        0
+#define FLAG_HIDE_SIX_ISLAND_OUTCAST_ISLAND_PP_UP               0
+#define FLAG_HIDE_SIX_ISLAND_WATER_PATH_ELIXIR                  0
+#define FLAG_HIDE_SIX_ISLAND_WATER_PATH_DRAGON_SCALE            0
+#define FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_FULL_RESTORE           0
+#define FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_HP_UP                  0
+#define FLAG_HIDE_SIX_ISLAND_RUIN_VALLEY_SUN_STONE              0
+#define FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_KINGS_ROCK        0
+#define FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_MAX_ELIXIR        0
+#define FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_NUGGET            0
+#define FLAG_HIDE_THREE_ISLAND_BERRY_FOREST_MAX_ETHER           0
+#define FLAG_HIDE_THREE_ISLAND_BERRY_FOREST_FULL_HEAL           0
+#define FLAG_HIDE_THREE_ISLAND_BERRY_FOREST_MAX_ELIXIR          0
+#define FLAG_HIDE_MT_EMBER_EXTERIOR_ULTRA_BALL                  0
+#define FLAG_HIDE_MT_EMBER_EXTERIOR_FIRE_STONE                  0
+#define FLAG_HIDE_MT_EMBER_EXTERIOR_DIRE_HIT                    0
+#define FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_1F_ULTRA_BALL        0
+#define FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_1F_HM07              0
+#define FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_B1F_FULL_RESTORE     0
+#define FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_B1F_NEVER_MELT_ICE   0
+#define FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_BIG_PEARL        0
+#define FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_TM36             0
+#define FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_PEARL            0
+#define FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_UP_GRADE         0
+#define FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM10_SILK_SCARF       0
+#define FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM11_LAX_INCENSE      0
+#define FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM12_SEA_INCENSE      0
+#define FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM13_MAX_REVIVE       0
+#define FLAG_HIDE_FIVE_ISLAND_LOST_CAVE_ROOM14_RARE_CANDY       0
+#define FLAG_HIDE_SEVEN_ISLAND_SEVAULT_CANYON_HOUSE_LUCKY_PUNCH 0
+#define FLAG_HIDE_SILPH_CO_4F_TM41                              0
+
+#define STORY_FLAGS_START                                0
+#define FLAG_GOT_POTION_ON_ROUTE_1                       0
+#define FLAG_GOT_TM34_FROM_SURGE                         0
+#define FLAG_GOT_FOSSIL_FROM_MT_MOON                     0
+#define FLAG_HELPED_BILL_IN_SEA_COTTAGE                  0
+#define FLAG_GOT_SS_TICKET                               0
+#define FLAG_GOT_SS_TICKET_DUP                           0
+#define FLAG_GOT_TM42_AT_MEMORIAL_PILLAR                 0
+#define FLAG_GOT_HM01                                    0
+#define FLAG_GOT_HM02                                    0
+#define FLAG_GOT_HM03                                    0
+#define FLAG_GOT_HM04                                    0
+#define FLAG_GOT_HM05                                    0
+#define FLAG_RESCUED_MR_FUJI                             0
+#define FLAG_GOT_POKE_FLUTE                              0
+#define FLAG_0x23E                                       0
+#define FLAG_GOT_TM28_FROM_ROCKET                        0
+#define FLAG_GOT_OLD_ROD                                 0
+#define FLAG_GOT_BIKE_VOUCHER                            0
+#define FLAG_0x242                                       0
+#define FLAG_GOT_COIN_CASE                               0
+#define FLAG_GOT_GOOD_ROD                                0
+#define FLAG_GOT_TM29_FROM_MR_PSYCHIC                    0
+#define FLAG_GOT_LAPRAS_FROM_SILPH                       0
+#define FLAG_GOT_POKEBALLS_FROM_OAK_AFTER_22_RIVAL       0
+#define FLAG_DID_MIMIEN_TRADE                            0
+#define FLAG_BOUGHT_MAGIKARP                             0
+#define FLAG_DID_ZYNX_TRADE                              0
+#define FLAG_DID_MS_NIDO_TRADE                           0
+#define FLAG_0x24C                                       0
+#define FLAG_DID_CH_DING_TRADE                           0
+#define FLAG_GOT_TM38_FROM_BLAINE                        0
+#define FLAG_OAK_SKIP_22_RIVAL_CHECK                     0
+#define FLAG_GOT_MASTER_BALL_FROM_SILPH                  0
+#define FLAG_DID_NINA_TRADE                              0
+#define FLAG_GOT_ITEMFINDER                              0
+#define FLAG_WOKE_UP_ROUTE_12_SNORLAX                    0
+#define FLAG_GOT_TM39_FROM_BROCK                         0
+#define FLAG_GOT_SUPER_ROD                               0
+#define FLAG_GOT_EXP_SHARE_FROM_OAKS_AIDE                0
+#define FLAG_DID_MARC_TRADE                              0
+#define FLAG_BEAT_RIVAL_IN_OAKS_LAB                      0
+#define FLAG_GOT_TM06_FROM_KOGA                          0
+#define FLAG_0x25A                                       0
+#define FLAG_GOT_TM27                                    0
+#define FLAG_0x25C                                       0
+#define FLAG_0x25D                                       0
+#define FLAG_GOT_OLD_AMBER                               0
+#define FLAG_0x25F                                       0
+#define FLAG_0x260                                       0
+#define FLAG_0x261                                       0
+#define FLAG_0x262                                       0
+#define FLAG_GOT_EEVEE                                   0
+#define FLAG_FOUND_BOTH_VERMILION_GYM_SWITCHES           0
+#define FLAG_CINNABAR_GYM_QUIZ_1                         0
+#define FLAG_CINNABAR_GYM_QUIZ_2                         0
+#define FLAG_CINNABAR_GYM_QUIZ_3                         0
+#define FLAG_CINNABAR_GYM_QUIZ_4                         0
+#define FLAG_CINNABAR_GYM_QUIZ_5                         0
+#define FLAG_CINNABAR_GYM_QUIZ_6                         0
+#define FLAG_POKEMON_MANSION_SWITCH_STATE                0
+#define FLAG_OPENED_ROCKET_HIDEOUT                       0
+#define FLAG_GOT_10_COINS_FROM_GAMBLER                   0
+#define FLAG_GOT_20_COINS_FROM_GAMBLER                   0
+#define FLAG_GOT_20_COINS_FROM_GAMBLER_2                 0
+#define FLAG_GOT_BICYCLE                                 0
+#define FLAG_GOT_DOME_FOSSIL                             0
+#define FLAG_GOT_HELIX_FOSSIL                            0
+#define FLAG_DID_ESPHERE_TRADE                           0
+#define FLAG_DID_TANGENY_TRADE                           0
+#define FLAG_DID_SEELOR_TRADE                            0
+#define FLAG_0x277                                       0
+#define FLAG_GOT_HITMON_FROM_DOJO                        0
+#define FLAG_0x279                                       0
+#define FLAG_SILPH_2F_DOOR_1                             0
+#define FLAG_SILPH_2F_DOOR_2                             0
+#define FLAG_SILPH_3F_DOOR_1                             0
+#define FLAG_SILPH_3F_DOOR_2                             0
+#define FLAG_SILPH_4F_DOOR_1                             0
+#define FLAG_SILPH_4F_DOOR_2                             0
+#define FLAG_SILPH_5F_DOOR_1                             0
+#define FLAG_SILPH_5F_DOOR_2                             0
+#define FLAG_SILPH_5F_DOOR_3                             0
+#define FLAG_SILPH_6F_DOOR                               0
+#define FLAG_SILPH_7F_DOOR_1                             0
+#define FLAG_SILPH_7F_DOOR_2                             0
+#define FLAG_SILPH_7F_DOOR_3                             0
+#define FLAG_SILPH_8F_DOOR                               0
+#define FLAG_SILPH_9F_DOOR_1                             0
+#define FLAG_SILPH_9F_DOOR_2                             0
+#define FLAG_SILPH_9F_DOOR_3                             0
+#define FLAG_SILPH_9F_DOOR_4                             0
+#define FLAG_SILPH_10F_DOOR                              0
+#define FLAG_SILPH_11F_DOOR                              0
+#define FLAG_0x28E                                       0
+#define FLAG_0x28F                                       0
+#define FLAG_MET_STICKER_MAN                             0
+#define FLAG_PALLET_LADY_NOT_BLOCKING_SIGN               0
+#define FLAG_GOT_VS_SEEKER                               0
+#define FLAG_GOT_TM19_FROM_ERIKA                         0
+#define FLAG_GOT_TM33_FROM_THIRSTY_GIRL                  0
+#define FLAG_GOT_TM20_FROM_THIRSTY_GIRL                  0
+#define FLAG_GOT_TM16_FROM_THIRSTY_GIRL                  0
+#define FLAG_GOT_TM03_FROM_MISTY                         0
+#define FLAG_GOT_TM26_FROM_GIOVANNI                      0
+#define FLAG_0x299                                       0
+#define FLAG_GOT_TM04_FROM_SABRINA                       0
+#define FLAG_GOT_FAME_CHECKER                            0
+#define FLAG_GOT_RECORD_SETTING_MAGIKARP                 0
+#define FLAG_TWO_ISLAND_SHOP_INTRODUCED                  0
+#define FLAG_TWO_ISLAND_SHOP_EXPANDED_1                  0
+#define FLAG_TWO_ISLAND_SHOP_EXPANDED_2                  0
+#define FLAG_TWO_ISLAND_SHOP_EXPANDED_3                  0
+#define FLAG_SEVII_DETOUR_FINISHED                       0
+#define FLAG_VISITED_TWO_ISLAND                          0
+#define FLAG_RESCUED_LOSTELLE                            0
+#define FLAG_0x2A4                                       0
+#define FLAG_CAN_USE_ROCKET_HIDEOUT_LIFT                 0
+#define FLAG_GOT_TEA                                     0
+#define FLAG_GOT_POWDER_JAR                              0
+#define FLAG_FOUGHT_MEWTWO                               0
+#define FLAG_FOUGHT_MOLTRES                              0
+#define FLAG_FOUGHT_ARTICUNO                             0
+#define FLAG_FOUGHT_ZAPDOS                               0
+#define FLAG_TUTOR_DOUBLE_EDGE                           0
+#define FLAG_TUTOR_THUNDER_WAVE                          0
+#define FLAG_TUTOR_ROCK_SLIDE                            0
+#define FLAG_TUTOR_EXPLOSION                             0
+#define FLAG_TUTOR_MEGA_PUNCH                            0
+#define FLAG_TUTOR_MEGA_KICK                             0
+#define FLAG_TUTOR_DREAM_EATER                           0
+#define FLAG_TUTOR_SOFT_BOILED                           0
+#define FLAG_TUTOR_SUBSTITUTE                            0
+#define FLAG_TUTOR_SWORDS_DANCE                          0
+#define FLAG_TUTOR_SEISMIC_TOSS                          0
+#define FLAG_TUTOR_COUNTER                               0
+#define FLAG_TUTOR_METRONOME                             0
+#define FLAG_TUTOR_MIMIC                                 0
+#define FLAG_TUTOR_BODY_SLAM                             0
+#define FLAG_VISITED_OAKS_LAB                            0
+#define FLAG_FOUGHT_POWER_PLANT_ELECTRODE_1              0
+#define FLAG_FOUGHT_POWER_PLANT_ELECTRODE_2              0
+#define FLAG_STOPPED_SEAFOAM_B3F_CURRENT                 0
+#define FLAG_STOPPED_SEAFOAM_B4F_CURRENT                 0
+#define FLAG_TALKED_TO_LORELEI_AFTER_WAREHOUSE           0
+#define FLAG_DEFEATED_ROCKETS_IN_WAREHOUSE               0
+#define FLAG_UNLOCKED_ROCKET_WAREHOUSE                   0
+#define FLAG_NO_ROOM_FOR_TM42_AT_MEMORIAL_PILLAR         0
+#define FLAG_LEARNED_YES_NAH_CHANSEY                     0
+#define FLAG_GOT_NEST_BALL_FROM_WATER_PATH_HOUSE_1       0
+#define FLAG_GOT_TOGEPI_EGG                              0
+#define FLAG_NO_ROOM_FOR_TOGEPI_EGG                      0
+#define FLAG_RECOVERED_SAPPHIRE                          0
+#define FLAG_GOT_RUBY                                    0
+#define FLAG_TUTOR_FRENZY_PLANT                          0
+#define FLAG_TUTOR_BLAST_BURN                            0
+#define FLAG_TUTOR_HYDRO_CANNON                          0
+#define FLAG_LEARNED_ALL_MOVES_AT_CAPE_BRINK             0
+#define FLAG_GOT_NUGGET_FROM_DUNSPARCE_TUNNEL            0
+#define FLAG_USED_CUT_ON_RUIN_VALLEY_BRAILLE             0
+#define FLAG_FOUGHT_DEOXYS                               0
+#define FLAG_0x2E5                                       0
+#define FLAG_0x2E6                                       0
+#define FLAG_0x2E7                                       0
+#define FLAG_0x2E8                                       0
+#define FLAG_0x2E9                                       0
+#define FLAG_0x2EA                                       0
+#define FLAG_0x2EB                                       0
+#define FLAG_REVIVED_DOME                                0
+#define FLAG_REVIVED_HELIX                               0
+#define FLAG_REVIVED_AMBER                               0
+#define FLAG_GOT_HM06                                    0
+#define FLAG_FOUGHT_LUGIA                                0
+#define FLAG_FOUGHT_HO_OH                                0
+#define FLAG_OAK_SAW_DEX_COMPLETION                      0
+#define FLAG_LUGIA_FLEW_AWAY                             0
+#define FLAG_HO_OH_FLEW_AWAY                             0
+#define FLAG_DEOXYS_FLEW_AWAY                            0
+#define FLAG_TALKED_TO_TEA_LADY_AFTER_HOF                0
+#define FLAG_TALKED_TO_OAKS_AIDE_IN_VERMILION            0
+#define FLAG_GOT_EVERSTONE_FROM_OAKS_AIDE                0
+#define FLAG_GOT_MOON_STONE_FROM_JOYFUL_GAME_CORNER      0
+#define FLAG_GOT_FULL_RESTORE_FROM_THREE_ISLAND_DEFENDER 0
+#define FLAG_GOT_AMULET_COIN_FROM_OAKS_AIDE              0
+#define FLAG_NO_ROOM_FOR_JOYFUL_GAME_CORNER_MOON_STONE   0
+#define FLAG_OAKS_RATING_IS_VIA_PC                       0
+
+#define FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_POTION                            0
+#define FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_ANTIDOTE                          0
+#define FLAG_HIDDEN_ITEM_MT_MOON_B2F_MOON_STONE                            0
+#define FLAG_HIDDEN_ITEM_MT_MOON_B2F_ETHER                                 0
+#define FLAG_HIDDEN_ITEM_ROUTE25_ELIXIR                                    0
+#define FLAG_HIDDEN_ITEM_ROUTE25_ETHER                                     0
+#define FLAG_HIDDEN_ITEM_ROUTE9_ETHER                                      0
+#define FLAG_HIDDEN_ITEM_UNUSED_0x07                                       0
+#define FLAG_HIDDEN_ITEM_SSANNE_B1F_CORRIDOR_HYPER_POTION                  0
+#define FLAG_HIDDEN_ITEM_ROUTE10_SUPER_POTION                              0
+#define FLAG_HIDDEN_ITEM_ROUTE10_MAX_ETHER                                 0
+#define FLAG_HIDDEN_ITEM_ROCKET_HIDEOUT_B1F_PP_UP                          0
+#define FLAG_HIDDEN_ITEM_ROCKET_HIDEOUT_B3F_NUGGET                         0
+#define FLAG_HIDDEN_ITEM_ROCKET_HIDEOUT_B4F_NEST_BALL                      0
+#define FLAG_HIDDEN_ITEM_POKEMON_TOWER_5F_BIG_MUSHROOM                     0
+#define FLAG_HIDDEN_ITEM_ROUTE13_PP_UP                                     0
+#define FLAG_HIDDEN_ITEM_UNUSED_0x10                                       0
+#define FLAG_HIDDEN_ITEM_ROUTE17_RARE_CANDY                                0
+#define FLAG_HIDDEN_ITEM_ROUTE17_FULL_RESTORE                              0
+#define FLAG_HIDDEN_ITEM_ROUTE17_PP_UP                                     0
+#define FLAG_HIDDEN_ITEM_ROUTE17_MAX_REVIVE                                0
+#define FLAG_HIDDEN_ITEM_ROUTE17_MAX_ELIXIR                                0
+#define FLAG_HIDDEN_ITEM_SAFARI_ZONE_CENTER_LEAF_STONE                     0
+#define FLAG_HIDDEN_ITEM_SAFARI_ZONE_WEST_REVIVE                           0
+#define FLAG_HIDDEN_ITEM_SILPH_CO_5F_ELIXIR                                0
+#define FLAG_HIDDEN_ITEM_SILPH_CO_9F_MAX_POTION                            0
+#define FLAG_HIDDEN_ITEM_SAFFRON_CITY_COPYCATS_HOUSE_2F_NUGGET             0
+#define FLAG_HIDDEN_ITEM_POWER_PLANT_MAX_ELIXIR                            0
+#define FLAG_HIDDEN_ITEM_POWER_PLANT_THUNDER_STONE                         0
+#define FLAG_HIDDEN_ITEM_SEAFOAM_ISLANDS_B3F_NUGGET                        0
+#define FLAG_HIDDEN_ITEM_SEAFOAM_ISLANDS_B4F_WATER_STONE                   0
+#define FLAG_HIDDEN_ITEM_POKEMON_MANSION_1F_MOON_STONE                     0
+#define FLAG_HIDDEN_ITEM_POKEMON_MANSION_3F_RARE_CANDY                     0
+#define FLAG_HIDDEN_ITEM_POKEMON_MANSION_B1F_ELIXIR                        0
+#define FLAG_HIDDEN_ITEM_ROUTE23_FULL_RESTORE                              0
+#define FLAG_HIDDEN_ITEM_ROUTE23_ULTRA_BALL                                0
+#define FLAG_HIDDEN_ITEM_ROUTE23_MAX_ETHER                                 0
+#define FLAG_HIDDEN_ITEM_VICTORY_ROAD_1F_FULL_RESTORE                      0
+#define FLAG_HIDDEN_ITEM_CERULEAN_CAVE_1F_ULTRA_BALL                       0
+#define FLAG_HIDDEN_ITEM_UNUSED_0x28                                       0
+#define FLAG_HIDDEN_ITEM_ROUTE11_ESCAPE_ROPE                               0
+#define FLAG_HIDDEN_ITEM_ROUTE12_HYPER_POTION                              0
+#define FLAG_HIDDEN_ITEM_UNUSED_0x2B                                       0
+#define FLAG_HIDDEN_ITEM_UNUSED_0x2C                                       0
+#define FLAG_HIDDEN_ITEM_UNUSED_0x2D                                       0
+#define FLAG_HIDDEN_ITEM_UNUSED_0x2E                                       0
+#define FLAG_HIDDEN_ITEM_CELADON_CITY_PP_UP                                0
+#define FLAG_HIDDEN_ITEM_VERMILION_CITY_MAX_ETHER                          0
+#define FLAG_HIDDEN_ITEM_CERULEAN_CITY_RARE_CANDY                          0
+#define FLAG_HIDDEN_ITEM_ROUTE4_GREAT_BALL                                 0
+#define FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS                    0
+#define FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_2                  0
+#define FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_3                  0
+#define FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_4                  0
+#define FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_5                  0
+#define FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_6                  0
+#define FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_7                  0
+#define FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_8                  0
+#define FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_9                  0
+#define FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_10                 0
+#define FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_11                 0
+#define FLAG_HIDDEN_ITEM_CELADON_CITY_GAME_CORNER_COINS_12                 0
+#define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_SEVAULT_CANYON_CHERI_BERRY           0
+#define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_4           0
+#define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE             0
+#define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_2           0
+#define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_3           0
+#define FLAG_HIDDEN_ITEM_FIVE_ISLAND_ROCKET_WAREHOUSE_NEST_BALL            0
+#define FLAG_HIDDEN_ITEM_FIVE_ISLAND_ROCKET_WAREHOUSE_NET_BALL             0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_POTION        0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_ANTIDOTE      0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_PARALYZE_HEAL 0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_AWAKENING     0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_BURN_HEAL     0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_ICE_HEAL      0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL_ETHER         0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_POTION          0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_ANTIDOTE        0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_PARALYZE_HEAL   0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_AWAKENING       0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_BURN_HEAL       0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_ICE_HEAL        0
+#define FLAG_HIDDEN_ITEM_UNDERGROUND_PATH_EAST_WEST_TUNNEL_ETHER           0
+#define FLAG_HIDDEN_ITEM_MT_MOON_B1F_TINY_MUSHROOM                         0
+#define FLAG_HIDDEN_ITEM_MT_MOON_B1F_TINY_MUSHROOM_2                       0
+#define FLAG_HIDDEN_ITEM_MT_MOON_B1F_TINY_MUSHROOM_3                       0
+#define FLAG_HIDDEN_ITEM_MT_MOON_B1F_BIG_MUSHROOM                          0
+#define FLAG_HIDDEN_ITEM_MT_MOON_B1F_BIG_MUSHROOM_2                        0
+#define FLAG_HIDDEN_ITEM_MT_MOON_B1F_BIG_MUSHROOM_3                        0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_RAZZ_BERRY              0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_BLUK_BERRY              0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_NANAB_BERRY             0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_WEPEAR_BERRY            0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ORAN_BERRY              0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_CHERI_BERRY             0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_CHESTO_BERRY            0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PECHA_BERRY             0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_RAWST_BERRY             0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ASPEAR_BERRY            0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PERSIM_BERRY            0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PINAP_BERRY             0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_LUM_BERRY               0
+#define FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STARDUST                0
+#define FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STARDUST_2              0
+#define FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_PEARL                   0
+#define FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_PEARL_2                 0
+#define FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL              0
+#define FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL_2            0
+#define FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STAR_PIECE              0
+#define FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_BIG_PEARL               0
+#define FLAG_HIDDEN_ITEM_TWO_ISLAND_CAPE_BRINK_RARE_CANDY                  0
+#define FLAG_HIDDEN_ITEM_PEWTER_CITY_POKE_BALL                             0
+#define FLAG_HIDDEN_ITEM_ROUTE3_ORAN_BERRY                                 0
+#define FLAG_HIDDEN_ITEM_ROUTE4_PERSIM_BERRY                               0
+#define FLAG_HIDDEN_ITEM_ROUTE24_PECHA_BERRY                               0
+#define FLAG_HIDDEN_ITEM_ROUTE25_ORAN_BERRY                                0
+#define FLAG_HIDDEN_ITEM_ROUTE25_BLUK_BERRY                                0
+#define FLAG_HIDDEN_ITEM_ROUTE6_SITRUS_BERRY                               0
+#define FLAG_HIDDEN_ITEM_ROUTE6_RARE_CANDY                                 0
+#define FLAG_HIDDEN_ITEM_SSANNE_KITCHEN_PECHA_BERRY                        0
+#define FLAG_HIDDEN_ITEM_SSANNE_KITCHEN_CHERI_BERRY                        0
+#define FLAG_HIDDEN_ITEM_SSANNE_KITCHEN_CHESTO_BERRY                       0
+#define FLAG_HIDDEN_ITEM_ROUTE9_RARE_CANDY                                 0
+#define FLAG_HIDDEN_ITEM_UNUSED_0x7C                                       0
+#define FLAG_HIDDEN_ITEM_ROUTE10_PERSIM_BERRY                              0
+#define FLAG_HIDDEN_ITEM_ROUTE10_CHERI_BERRY                               0
+#define FLAG_HIDDEN_ITEM_ROUTE8_RAWST_BERRY                                0
+#define FLAG_HIDDEN_ITEM_ROUTE8_LUM_BERRY                                  0
+#define FLAG_HIDDEN_ITEM_ROUTE8_LEPPA_BERRY                                0
+#define FLAG_HIDDEN_ITEM_ROUTE12_RARE_CANDY                                0
+#define FLAG_HIDDEN_ITEM_ROUTE12_LEFTOVERS                                 0
+#define FLAG_HIDDEN_ITEM_ROUTE16_LEFTOVERS                                 0
+#define FLAG_HIDDEN_ITEM_FUCHSIA_CITY_MAX_REVIVE                           0
+#define FLAG_HIDDEN_ITEM_ROCKET_HIDEOUT_B4F_NET_BALL                       0
+#define FLAG_HIDDEN_ITEM_SILPH_CO_2F_ULTRA_BALL                            0
+#define FLAG_HIDDEN_ITEM_SILPH_CO_3F_PROTEIN                               0
+#define FLAG_HIDDEN_ITEM_SILPH_CO_4F_IRON                                  0
+#define FLAG_HIDDEN_ITEM_SILPH_CO_5F_PP_UP                                 0
+#define FLAG_HIDDEN_ITEM_SILPH_CO_6F_CARBOS                                0
+#define FLAG_HIDDEN_ITEM_SILPH_CO_7F_ZINC                                  0
+#define FLAG_HIDDEN_ITEM_SILPH_CO_8F_NUGGET                                0
+#define FLAG_HIDDEN_ITEM_SILPH_CO_9F_CALCIUM                               0
+#define FLAG_HIDDEN_ITEM_SILPH_CO_10F_HP_UP                                0
+#define FLAG_HIDDEN_ITEM_SILPH_CO_11F_REVIVE                               0
+#define FLAG_HIDDEN_ITEM_ROUTE23_LUM_BERRY                                 0
+#define FLAG_HIDDEN_ITEM_ROUTE23_SITRUS_BERRY                              0
+#define FLAG_HIDDEN_ITEM_ROUTE23_ASPEAR_BERRY                              0
+#define FLAG_HIDDEN_ITEM_ROUTE23_LEPPA_BERRY                               0
+#define FLAG_HIDDEN_ITEM_ROUTE14_ZINC                                      0
+#define FLAG_HIDDEN_ITEM_ROUTE9_CHESTO_BERRY                               0
+#define FLAG_HIDDEN_ITEM_ROUTE10_NANAB_BERRY                               0
+#define FLAG_HIDDEN_ITEM_ROUTE7_WEPEAR_BERRY                               0
+#define FLAG_HIDDEN_ITEM_ROUTE20_STARDUST                                  0
+#define FLAG_HIDDEN_ITEM_ROUTE21_NORTH_PEARL                               0
+#define FLAG_HIDDEN_ITEM_ROUTE23_MAX_ELIXIR                                0
+#define FLAG_HIDDEN_ITEM_ROUTE4_RAZZ_BERRY                                 0
+#define FLAG_HIDDEN_ITEM_ROUTE14_PINAP_BERRY                               0
+#define FLAG_HIDDEN_ITEM_MT_EMBER_EXTERIOR_FIRE_STONE                      0
+#define FLAG_HIDDEN_ITEM_POKEMON_TOWER_7F_SOOTHE_BELL                      0
+#define FLAG_HIDDEN_ITEM_NAVEL_ROCK_SUMMIT_SACRED_ASH                      0
+#define FLAG_HIDDEN_ITEM_TWO_ISLAND_CAPE_BRINK_PP_MAX                      0
+#define FLAG_HIDDEN_ITEM_MT_EMBER_EXTERIOR_ULTRA_BALL                      0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_DUNSPARCE_TUNNEL_NUGGET              0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_PP_UP                                0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BOND_BRIDGE_MAX_REPEL                0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BOND_BRIDGE_PEARL                    0
+#define FLAG_HIDDEN_ITEM_THREE_ISLAND_BOND_BRIDGE_STARDUST                 0
+#define FLAG_HIDDEN_ITEM_FOUR_ISLAND_PEARL                                 0
+#define FLAG_HIDDEN_ITEM_FOUR_ISLAND_ULTRA_BALL                            0
+#define FLAG_HIDDEN_ITEM_FIVE_ISLAND_MEMORIAL_PILLAR_BIG_PEARL             0
+#define FLAG_HIDDEN_ITEM_FIVE_ISLAND_MEMORIAL_PILLAR_RAZZ_BERRY            0
+#define FLAG_HIDDEN_ITEM_FIVE_ISLAND_MEMORIAL_PILLAR_SITRUS_BERRY          0
+#define FLAG_HIDDEN_ITEM_FIVE_ISLAND_MEMORIAL_PILLAR_BLUK_BERRY            0
+#define FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_NEST_BALL             0
+#define FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STARDUST              0
+#define FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STAR_PIECE            0
+#define FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STARDUST_2            0
+#define FLAG_HIDDEN_ITEM_SIX_ISLAND_OUTCAST_ISLAND_STAR_PIECE              0
+#define FLAG_HIDDEN_ITEM_SIX_ISLAND_OUTCAST_ISLAND_NET_BALL                0
+#define FLAG_HIDDEN_ITEM_SIX_ISLAND_GREEN_PATH_ULTRA_BALL                  0
+#define FLAG_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_ASPEAR_BERRY                0
+#define FLAG_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_ORAN_BERRY                  0
+#define FLAG_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_PINAP_BERRY                 0
+#define FLAG_HIDDEN_ITEM_SIX_ISLAND_LEPPA_BERRY                            0
+#define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_TRAINER_TOWER_BIG_PEARL              0
+#define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_TRAINER_TOWER_PEARL                  0
+#define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_TRAINER_TOWER_NANAB_BERRY            0
+#define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE_RAWST_BERRY  0
+#define FLAG_HIDDEN_ITEM_VIRIDIAN_CITY_GYM_MACHO_BRACE                     0
+#define FLAG_HIDDEN_ITEM_SSANNE_EXTERIOR_LAVA_COOKIE                       0
+
+#define FLAG_DEFEATED_BROCK           0
+#define FLAG_DEFEATED_MISTY           0
+#define FLAG_DEFEATED_LT_SURGE        0
+#define FLAG_DEFEATED_ERIKA           0
+#define FLAG_DEFEATED_KOGA            0
+#define FLAG_DEFEATED_SABRINA         0
+#define FLAG_DEFEATED_BLAINE          0
+#define FLAG_DEFEATED_LEADER_GIOVANNI 0
+#define FLAG_DEFEATED_LORELEI         0
+#define FLAG_DEFEATED_BRUNO           0
+#define FLAG_DEFEATED_AGATHA          0
+#define FLAG_DEFEATED_LANCE           0
+#define FLAG_DEFEATED_CHAMP           0
+
+#define FLAG_0x82A                                                  0
+#define FLAG_0x82B                                                  0
+#define FLAG_SYS_SET_TRAINER_CARD_PROFILE                           0
+#define FLAG_0x82E                                                  0
+#define FLAG_SYS_ON_CYCLING_ROAD                                    0
+#define FLAG_0x831                                                  0
+#define FLAG_0x832                                                  0
+#define FLAG_0x833                                                  0
+#define FLAG_0x835                                                  0
+#define FLAG_0x836                                                  0
+#define FLAG_0x838                                                  0 // Set, never read
+#define FLAG_0x83A                                                  0
+#define FLAG_SYS_SAW_HELP_SYSTEM_INTRO                              0
+#define FLAG_0x83D                                                  0
+#define FLAG_OPENED_START_MENU                                      0
+#define FLAG_SYS_PC_STORAGE_DISABLED                                0
+#define FLAG_SYS_SEVII_MAP_123                                      0
+#define FLAG_SYS_SEVII_MAP_4567                                     0
+#define FLAG_SYS_GOT_BERRY_POUCH                                    0
+#define FLAG_SYS_UNLOCKED_TANOBY_RUINS                              0
+
+// World Map Flags
+#define FLAG_WORLD_MAP_PALLET_TOWN                                  0
+#define FLAG_WORLD_MAP_VIRIDIAN_CITY                                0
+#define FLAG_WORLD_MAP_PEWTER_CITY                                  0
+#define FLAG_WORLD_MAP_CERULEAN_CITY                                0
+#define FLAG_WORLD_MAP_LAVENDER_TOWN                                0
+#define FLAG_WORLD_MAP_VERMILION_CITY                               0
+#define FLAG_WORLD_MAP_CELADON_CITY                                 0
+#define FLAG_WORLD_MAP_FUCHSIA_CITY                                 0
+#define FLAG_WORLD_MAP_CINNABAR_ISLAND                              0
+#define FLAG_WORLD_MAP_INDIGO_PLATEAU_EXTERIOR                      0
+#define FLAG_WORLD_MAP_SAFFRON_CITY                                 0
+#define FLAG_WORLD_MAP_ONE_ISLAND                                   0
+#define FLAG_WORLD_MAP_TWO_ISLAND                                   0
+#define FLAG_WORLD_MAP_THREE_ISLAND                                 0
+#define FLAG_WORLD_MAP_FOUR_ISLAND                                  0
+#define FLAG_WORLD_MAP_FIVE_ISLAND                                  0
+#define FLAG_WORLD_MAP_SEVEN_ISLAND                                 0
+#define FLAG_WORLD_MAP_SIX_ISLAND                                   0
+#define FLAG_WORLD_MAP_ROUTE4_POKEMON_CENTER_1F                     0
+#define FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F                    0
+#define FLAG_WORLD_MAP_VIRIDIAN_FOREST                              0
+#define FLAG_WORLD_MAP_MT_MOON_1F                                   0
+#define FLAG_WORLD_MAP_SSANNE_EXTERIOR                              0
+#define FLAG_WORLD_MAP_UNDERGROUND_PATH_NORTH_SOUTH_TUNNEL          0
+#define FLAG_WORLD_MAP_UNDERGROUND_PATH_EAST_WEST_TUNNEL            0
+#define FLAG_WORLD_MAP_DIGLETTS_CAVE_B1F                            0
+#define FLAG_WORLD_MAP_VICTORY_ROAD_1F                              0
+#define FLAG_WORLD_MAP_ROCKET_HIDEOUT_B1F                           0
+#define FLAG_WORLD_MAP_SILPH_CO_1F                                  0
+#define FLAG_WORLD_MAP_POKEMON_MANSION_1F                           0
+#define FLAG_WORLD_MAP_SAFARI_ZONE_CENTER                           0
+#define FLAG_WORLD_MAP_POKEMON_LEAGUE_LORELEIS_ROOM                 0
+#define FLAG_WORLD_MAP_ROCK_TUNNEL_1F                               0
+#define FLAG_WORLD_MAP_SEAFOAM_ISLANDS_1F                           0
+#define FLAG_WORLD_MAP_POKEMON_TOWER_1F                             0
+#define FLAG_WORLD_MAP_CERULEAN_CAVE_1F                             0
+#define FLAG_WORLD_MAP_POWER_PLANT                                  0
+#define FLAG_WORLD_MAP_NAVEL_ROCK_EXTERIOR                          0
+#define FLAG_WORLD_MAP_MT_EMBER_EXTERIOR                            0
+#define FLAG_WORLD_MAP_THREE_ISLAND_BERRY_FOREST                    0
+#define FLAG_WORLD_MAP_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE            0
+#define FLAG_WORLD_MAP_FIVE_ISLAND_ROCKET_WAREHOUSE                 0
+#define FLAG_WORLD_MAP_TRAINER_TOWER_LOBBY                          0
+#define FLAG_WORLD_MAP_SIX_ISLAND_DOTTED_HOLE_1F                    0
+#define FLAG_WORLD_MAP_FIVE_ISLAND_LOST_CAVE_ENTRANCE               0
+#define FLAG_WORLD_MAP_SIX_ISLAND_PATTERN_BUSH                      0
+#define FLAG_WORLD_MAP_SIX_ISLAND_ALTERING_CAVE                     0
+#define FLAG_WORLD_MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER     0
+#define FLAG_WORLD_MAP_THREE_ISLAND_DUNSPARCE_TUNNEL                0
+#define FLAG_WORLD_MAP_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY       0
+#define FLAG_WORLD_MAP_BIRTH_ISLAND_EXTERIOR                        0
+
+#endif
+
+#if TESTING
+#define TESTING_FLAGS_START                     0x5000
+#define TESTING_FLAG_SLEEP_CLAUSE               (TESTING_FLAGS_START + 0x0)
+#define TESTING_FLAG_INVERSE_BATTLE             (TESTING_FLAGS_START + 0x1)
+#define TESTING_FLAG_TRAINER_SLIDES             (TESTING_FLAGS_START + 0x2)
+#define TESTING_FLAG_UNUSED_3                   (TESTING_FLAGS_START + 0x3)
+#define TESTING_FLAG_UNUSED_4                   (TESTING_FLAGS_START + 0x4)
+#define TESTING_FLAG_UNUSED_5                   (TESTING_FLAGS_START + 0x5)
+#define TESTING_FLAG_UNUSED_6                   (TESTING_FLAGS_START + 0x6)
+#define TESTING_FLAG_UNUSED_7                   (TESTING_FLAGS_START + 0x7)
+#endif // TESTING
+
 
 #endif // GUARD_CONSTANTS_FLAGS_H

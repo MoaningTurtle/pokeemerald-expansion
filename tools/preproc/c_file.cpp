@@ -30,56 +30,16 @@
 #include "char_util.h"
 #include "utf8.h"
 #include "string_parser.h"
+#include "io.h"
 
 CFile::CFile(const char * filenameCStr, bool isStdin)
 {
-    FILE *fp;
-
-    if (isStdin) {
-        fp = stdin;
+    if (isStdin)
         m_filename = std::string{"<stdin>/"}.append(filenameCStr);
-    } else {
-        fp = std::fopen(filenameCStr, "rb");
+    else
         m_filename = std::string(filenameCStr);
-    }
 
-    std::string& filename = m_filename;
-
-    if (fp == NULL)
-        FATAL_ERROR("Failed to open \"%s\" for reading.\n", filename.c_str());
-
-    m_size = 0;
-    m_buffer = (char *)malloc(CHUNK_SIZE + 1);
-    if (m_buffer == NULL) {
-        FATAL_ERROR("Failed to allocate memory to process file \"%s\"!", filename.c_str());
-    }
-
-    std::size_t numAllocatedBytes = CHUNK_SIZE + 1;
-    std::size_t bufferOffset = 0;
-    std::size_t count;
-
-    while ((count = std::fread(m_buffer + bufferOffset, 1, CHUNK_SIZE, fp)) != 0) {
-        if (!std::ferror(fp)) {
-            m_size += count;
-
-            if (std::feof(fp)) {
-                break;
-            }
-
-            numAllocatedBytes += CHUNK_SIZE;
-            bufferOffset += CHUNK_SIZE;
-            m_buffer = (char *)realloc(m_buffer, numAllocatedBytes);
-            if (m_buffer == NULL) {
-                FATAL_ERROR("Failed to allocate memory to process file \"%s\"!", filename.c_str());
-            }
-        } else {
-            FATAL_ERROR("Failed to read \"%s\". (error: %s)", filename.c_str(), std::strerror(errno));
-        }
-    }
-
-    m_buffer[m_size] = 0;
-
-    std::fclose(fp);
+    m_buffer = ReadFileToBuffer(filenameCStr, isStdin, &m_size);
 
     m_pos = 0;
     m_lineNum = 1;
@@ -102,6 +62,26 @@ CFile::~CFile()
     free(m_buffer);
 }
 
+void CFile::printf(const char *format, ...)
+{
+    std::va_list args;
+    va_start(args, format);
+    int n = vsnprintf(NULL, 0, format, args);
+    va_end(args);
+
+    char *s = new char[n + 1];
+    va_start(args, format);
+    std::vsnprintf(s, n + 1, format, args);
+    va_end(args);
+    m_output.append(s);
+    delete[] s;
+}
+
+void CFile::putchar(char c)
+{
+    m_output.append(1, c);
+}
+
 void CFile::Preproc()
 {
     char stringChar = 0;
@@ -112,27 +92,28 @@ void CFile::Preproc()
         {
             if (m_buffer[m_pos] == stringChar)
             {
-                std::putchar(stringChar);
+                putchar(stringChar);
                 m_pos++;
                 stringChar = 0;
             }
             else if (m_buffer[m_pos] == '\\' && m_buffer[m_pos + 1] == stringChar)
             {
-                std::putchar('\\');
-                std::putchar(stringChar);
+                putchar('\\');
+                putchar(stringChar);
                 m_pos += 2;
             }
             else
             {
                 if (m_buffer[m_pos] == '\n')
                     m_lineNum++;
-                std::putchar(m_buffer[m_pos]);
+                putchar(m_buffer[m_pos]);
                 m_pos++;
             }
         }
         else
         {
             TryConvertString();
+            TryConvertCompoundString();
             TryConvertIncbin();
 
             if (m_pos >= m_size)
@@ -140,7 +121,7 @@ void CFile::Preproc()
 
             char c = m_buffer[m_pos++];
 
-            std::putchar(c);
+            putchar(c);
 
             if (c == '\n')
                 m_lineNum++;
@@ -150,6 +131,28 @@ void CFile::Preproc()
                 stringChar = '\'';
         }
     }
+
+    // TODO: Share the tails of compound strings where possible (like the
+    // 'ld' optimization for 'SHF_MERGE | SHF_STRINGS').
+    for (auto it : m_compoundStrings)
+    {
+        // HINT: GCC puts the section name into the assembly without any
+        // validation, so we're able to apply the 'SHF_MERGE' flag and
+        // our own 'sh_entsize' by using '@' to comment out what GCC
+        // would have put after the section name.
+        // This will not work with Clang, see
+        // https://discourse.llvm.org/t/creating-shf-merge-shf-strings-section/86399
+        std::printf("static const unsigned char __attribute__((section(\".rodata.compound_string.%016lx,\\\"aM\\\",%%progbits,%ld @\"))) sCompoundString_%016lx[] = {", it.second, it.first.size(), it.second);
+        if (it.first.size() > 0)
+        {
+            std::printf(" 0x%02X", it.first[0]);
+            for (std::size_t i = 1; i < it.first.size(); i++)
+                std::printf(", 0x%02X", it.first[i]);
+        }
+        std::printf(" };\n");
+    }
+
+    std::puts(m_output.c_str());
 }
 
 bool CFile::ConsumeHorizontalWhitespace()
@@ -169,7 +172,7 @@ bool CFile::ConsumeNewline()
     {
         m_pos += 2;
         m_lineNum++;
-        std::putchar('\n');
+        putchar('\n');
         return true;
     }
 
@@ -177,7 +180,7 @@ bool CFile::ConsumeNewline()
     {
         m_pos++;
         m_lineNum++;
-        std::putchar('\n');
+        putchar('\n');
         return true;
     }
 
@@ -188,6 +191,48 @@ void CFile::SkipWhitespace()
 {
     while (ConsumeHorizontalWhitespace() || ConsumeNewline())
         ;
+}
+
+std::vector<unsigned char> CFile::ConvertString()
+{
+    std::vector<unsigned char> converted;
+
+    while (true)
+    {
+        SkipWhitespace();
+
+        if (m_buffer[m_pos] == '"')
+        {
+            unsigned char s[kMaxStringLength];
+            int length = 0;
+            StringParser stringParser(m_buffer, m_size);
+            try
+            {
+                m_pos += stringParser.ParseString(m_pos, s, length);
+            }
+            catch (std::runtime_error& e)
+            {
+                RaiseError(e.what());
+            }
+            converted.insert(converted.end(), s, s + length);
+        }
+        else if (m_buffer[m_pos] == ')')
+        {
+            m_pos++;
+            break;
+        }
+        else
+        {
+            if (m_pos >= m_size)
+                RaiseError("unexpected EOF");
+            if (IsAsciiPrintable(m_buffer[m_pos]))
+                RaiseError("unexpected character '%c'", m_buffer[m_pos]);
+            else
+                RaiseError("unexpected character '\\x%02X'", m_buffer[m_pos]);
+        }
+    }
+
+    return converted;
 }
 
 void CFile::TryConvertString()
@@ -220,50 +265,55 @@ void CFile::TryConvertString()
 
     SkipWhitespace();
 
-    std::printf("{ ");
+    printf("{ ");
 
-    while (1)
-    {
-        SkipWhitespace();
-
-        if (m_buffer[m_pos] == '"')
-        {
-            unsigned char s[kMaxStringLength];
-            int length;
-            StringParser stringParser(m_buffer, m_size);
-
-            try
-            {
-                m_pos += stringParser.ParseString(m_pos, s, length);
-            }
-            catch (std::runtime_error& e)
-            {
-                RaiseError(e.what());
-            }
-
-            for (int i = 0; i < length; i++)
-                printf("0x%02X, ", s[i]);
-        }
-        else if (m_buffer[m_pos] == ')')
-        {
-            m_pos++;
-            break;
-        }
-        else
-        {
-            if (m_pos >= m_size)
-                RaiseError("unexpected EOF");
-            if (IsAsciiPrintable(m_buffer[m_pos]))
-                RaiseError("unexpected character '%c'", m_buffer[m_pos]);
-            else
-                RaiseError("unexpected character '\\x%02X'", m_buffer[m_pos]);
-        }
-    }
+    std::vector<unsigned char> converted = ConvertString();
+    for (std::size_t i = 0; i < converted.size(); i++)
+        printf("0x%02X, ", converted[i]);
 
     if (noTerminator)
-        std::printf(" }");
+        printf(" }");
     else
-        std::printf("0xFF }");
+        printf("0xFF }");
+}
+
+static std::uint64_t fnv1a(const std::vector<unsigned char>& bytes)
+{
+    std::uint64_t hash = 0xcbf29ce484222325UL;
+    for (auto b : bytes)
+        hash = (hash ^ b) * 0x00000100000001b3UL;
+    return hash;
+}
+
+void CFile::TryConvertCompoundString()
+{
+    long oldPos = m_pos;
+    long oldLineNum = m_lineNum;
+    std::string ident = "COMPOUND_STRING";
+
+    if ((m_pos > 0 && IsIdentifierChar(m_buffer[m_pos - 1])) || !CheckIdentifier(ident))
+        return;
+
+    m_pos += ident.length();
+
+    SkipWhitespace();
+
+    if (m_buffer[m_pos] != '(')
+    {
+        m_pos = oldPos;
+        m_lineNum = oldLineNum;
+        return;
+    }
+
+    m_pos++;
+    std::vector<unsigned char> converted = ConvertString();
+    converted.push_back(0xFF);
+
+    std::uint64_t hash = fnv1a(converted);
+    m_compoundStrings[converted] = hash;
+    // WARNING: Assumes no collisions.
+    // TODO: Incorporate filename to prevent cross-TU collisions.
+    printf("sCompoundString_%016lx", hash);
 }
 
 bool CFile::CheckIdentifier(const std::string& ident)
@@ -321,10 +371,10 @@ int ExtractData(const std::unique_ptr<unsigned char[]>& buffer, int offset, int 
 
 void CFile::TryConvertIncbin()
 {
-    std::string idents[6] = { "INCBIN_S8", "INCBIN_U8", "INCBIN_S16", "INCBIN_U16", "INCBIN_S32", "INCBIN_U32" };
+    std::string idents[8] = { "INCBIN_S8", "INCBIN_U8", "INCBIN_S16", "INCBIN_U16", "INCBIN_S32", "INCBIN_U32", "DUMMY", "INCBIN_COMP"};
     int incbinType = -1;
 
-    for (int i = 0; i < 6; i++)
+    for (int i = 0; i < 8; i++)
     {
         if (CheckIdentifier(idents[i]))
         {
@@ -337,6 +387,8 @@ void CFile::TryConvertIncbin()
         return;
 
     int size = 1 << (incbinType / 2);
+    if (size > 4)
+        size = 4;
     bool isSigned = ((incbinType % 2) == 0);
 
     long oldPos = m_pos;
@@ -355,7 +407,7 @@ void CFile::TryConvertIncbin()
 
     m_pos++;
 
-    std::printf("{");
+    printf("{");
 
     while (true)
     {
@@ -389,6 +441,10 @@ void CFile::TryConvertIncbin()
 
         std::string path(&m_buffer[startPos], m_pos - startPos);
 
+        // INCBIN_COMP; include *compressed* version of file
+        if (incbinType == 7)
+            path = path.append(".smol");
+
         m_pos++;
 
         int fileSize;
@@ -406,9 +462,9 @@ void CFile::TryConvertIncbin()
             offset += size;
 
             if (isSigned)
-                std::printf("%d,", data);
+                printf("%d,", data);
             else
-                std::printf("%uu,", data);
+                printf("%uu,", data);
         }
 
         SkipWhitespace();
@@ -424,7 +480,7 @@ void CFile::TryConvertIncbin()
 
     m_pos++;
 
-    std::printf("}");
+    printf("}");
 }
 
 // Reports a diagnostic message.
